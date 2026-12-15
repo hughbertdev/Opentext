@@ -9069,3 +9069,46 @@ Java Library path = C:\Program Files\Semeru\jdk-21.0.13.0-openj9\bin\default;C:\
 [12/15/26, 13:58:58:883 EST] 00000c61 SystemOut                                                    O 2026-12-15 13:58:58,883 [Thread-180] INFO   - 2026-12-15 13:58:58,873 [StandardInstantiationWorker_2] INFO  xPRS - BEGIN:Extracting image media/image4.jpeg from package to disk.
 [12/15/26, 13:58:58:883 EST] 00000c61 SystemOut                                                    O 2026-12-15 13:58:58,883 [Thread-180] INFO   - 2026-12-15 13:58:58,873 [StandardInstantiationWorker_1] DEBUG  - [GUID=VT_7579819610_798940_____]ReplacementListElement : Begin Reading
 [12/15/26, 13:58:58:883 EST] 00000c61 SystemOut                                                    O 2026-12-15 13:58:58,883 [Thread-180] INFO   - 2026-12-15 13:58:58,873 [StandardInstantiationWorker_1] DEBUG  - [GUID=VT_7579819610_798940_____]ReplacementListElement : End Reading
+
+PS C:\Users\p93060>
+PS C:\Users\p93060> Get-Content "D:\xpression_git\manifest\Original_Package_Manifest.txt"
+Config\Liberty\jvm.options
+Config\Liberty\server.env
+Config\Liberty\server.xml
+Config\xPression\MigrationServer.xml
+Config\xPression\dscsecurity.properties
+Config\xPression\ldapcfg.properties
+Config\xPression\servers.xml
+Config\xPression\xPressionCache.properties
+Documentation\xPression_Complete_Installation_and_Operations_Runbook.docx
+Documentation\xPression_Modernization_Project_Tracker_Rebuilt.xlsx
+Environments\DEV\Environment-Values.example.psd1
+README.txt
+Scripts\Build-xPression.ps1
+Scripts\Common.ps1
+Scripts\Deploy-xPressionArtifacts.ps1
+Scripts\Get-GitLabRepository.ps1
+Scripts\Install-GitTools.ps1
+Scripts\Install-Jdbc.ps1
+Scripts\Install-Keeper.ps1
+Scripts\Install-Liberty.ps1
+Scripts\Install-Semeru.ps1
+Scripts\Install-xPression.ps1
+Scripts\Install-xPressionService.ps1
+Scripts\Restart-xPression.ps1
+Scripts\Start-xPression-Service.cmd
+Scripts\Start-xPression.ps1
+Scripts\Stop-xPression.ps1
+Scripts\Validate-xPressionBuild.ps1
+Service\README-Service.txt
+Validation\D-L_Drive_Validation_Checklist.txt
+software\xpression-silent.properties.example
+PS C:\Users\p93060> Select-String -Path "L:\xPression\logs\xPression.log" -Pattern "xPRs_BUILD|23\.4\.1\.13\.170|Patch 3" | Select-Object -Last 15
+
+L:\xPression\logs\xPression.log:271005:2026-12-15 11:58:06.553 [Default Executor-thread-22] 138667 INFO   -
+[xPressionVersion.nocset.properties]Label=xPRS_BUILD_23.4.1.14.200
+L:\xPression\logs\xPression.log:271010:2026-12-15 11:58:06.556 [Default Executor-thread-22] 138670 INFO   -
+[xPressionVersion.properties]Label=xPRS_BUILD_23.4.1.14.200
+
+
+PS C:\Users\p93060>
