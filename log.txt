@@ -1,120 +1,124 @@
-PS D:\xpression_git\scripts\Core> Select-String .\Install-Liberty.ps1 -Pattern '25\.0\.0|Version|openliberty'
+PS L:\xPression\install> Get-Content .\xpression-patch-DEV-p04.txt
+Environment=DEV
+Patch=p04
+Mode=PatchExeRun
+ServerPackage=\\apps01\serversoftware$\xpression\software\xpression\Patch\xp2341_p04_xpression_server_patch_installer_windows.zip
+LibertyPackage=\\apps01\serversoftware$\xpression\software\xpression\Applications\xp2341_p04_liberty_ee.zip
+VersionBefore=23.4.1.13 xPRS_BUILD_23.4.1.13.170
+VersionAfter=23.4.1.14 xPRS_BUILD_23.4.1.14.200
+ServerEarSha256=98B8AF9F79820AD192E6202FD815A34A64952763A8CD37880DCE5AF2DD8A75DD
+ClientEarSha256=C4CA17C1515DD606D101794B29C8DD0ED0853B41AB6D7FFDBB7BDA3165559327
+SharedConfigBackup=D:\Install\xPression23.4.1\p04\backup-shared-20261211-112245
+SharedFilesChangedByPatch=AdapterBatchRunner.bat,BatchRunner.bat,BatchRunner.properties,com2ejbbridge.properties,Dcpi.properties,Dcpi.properties.patch.bak,log4j2.xml,MigrateChannel.bat,MigrateCompatibilityConfiguration.bat,MigrateJobDef.bat,MigrateOutputProfile.bat,MigrateQuickPick.bat,MigrateWIP.bat,MigrateXEditorConfiguration.bat,Migration.properties.patch.bak,PurgeWIP.bat,quartz.properties.patch.bak,xPressionVersion.nocset.properties,xPressionVersion.nocset.properties.patch.bak,xPressionVersion.properties,xPressionVersion.properties.patch.bak
+Applied=2026-12-11 11:24:04
+PS L:\xPression\install> Select-String .\xpression-patch-DEV-p04-run.log -Pattern 'SUCCESS|FAILED|ExitCode|Build|23\.4\.1'
 
-Install-Liberty.ps1:6:$Version = '25.0.0.12'
-Install-Liberty.ps1:12:$Evidence = 'L:\xPression\Validation\liberty-version.txt'
-Install-Liberty.ps1:13:$DownloadUri =
-"https://public.dhe.ibm.com/ibmdl/export/pub/software/openliberty/runtime/release/$Version/openliberty-$Version.zip"
-Install-Liberty.ps1:31:function Get-LibertyVersionText {
-Install-Liberty.ps1:36:    $Output = & $ProductInfoPath version 2>&1
-Install-Liberty.ps1:46:$Installed = Get-LibertyVersionText $ProductInfo
-Install-Liberty.ps1:48:    Write-Host "Open Liberty $Version is already installed at $Runtime"
-Install-Liberty.ps1:52:    throw "Liberty at $Runtime is not $Version.`n$Installed"
-Install-Liberty.ps1:56:        "openliberty-$Version.zip",
-Install-Liberty.ps1:57:        "openliberty-jakartaee10-$Version.zip",
-Install-Liberty.ps1:58:        "wlp-jakartaee10-$Version.zip"
-Install-Liberty.ps1:73:        $Archive = Join-Path $InstallRoot "openliberty-$Version.zip"
-Install-Liberty.ps1:75:        Write-Host "Downloading Open Liberty $Version from IBM:"
-Install-Liberty.ps1:87:    $Installed = Get-LibertyVersionText $ProductInfo
-Install-Liberty.ps1:89:        throw "Installed Liberty is not $Version.`n$Installed"
-Install-Liberty.ps1:105:Write-Host "Liberty $Version is ready at $Runtime"
-
-
-PS D:\xpression_git\scripts\Core> Select-String .\Install-XPressionLiberty.ps1 -Pattern '25\.0\.0|Version|openliberty'
-
-Install-XPressionLiberty.ps1:1:#requires -Version 5.1
-Install-XPressionLiberty.ps1:9:Set-StrictMode -Version Latest
-Install-XPressionLiberty.ps1:20:$SelectedLibertyVersion = ''
-Install-XPressionLiberty.ps1:21:$InstalledLibertyVersionBefore = ''
-Install-XPressionLiberty.ps1:22:$InstalledLibertyVersionAfter = ''
-Install-XPressionLiberty.ps1:160:    $JavaResult = Invoke-TimedProcess $JavaExecutable @('-version') 'Java version
-validation' 60
-Install-XPressionLiberty.ps1:162:    if ($JavaResult.ExitCode -ne 0) { throw "Java version validation returned exit
-code $($JavaResult.ExitCode)." }
-Install-XPressionLiberty.ps1:166:    $DetectedVersion = '21.0.13'
-Install-XPressionLiberty.ps1:167:    Write-Log INFO "Detected Semeru version: $DetectedVersion"
-Install-XPressionLiberty.ps1:169:    return [pscustomobject]@{Executable=$JavaExecutable;Version=$DetectedVersion}
-Install-XPressionLiberty.ps1:173:    param([string]$IndexUri,[int]$RequiredMajorVersion)
-Install-XPressionLiberty.ps1:177:    $Pattern = '(?<!\d)' + [regex]::Escape([string]$RequiredMajorVersion) +
-'\.0\.0\.\d+(?!\d)'
-Install-XPressionLiberty.ps1:178:    $Versions = @([regex]::Matches($Response.Content,$Pattern) | ForEach-Object
-{$_.Value} | Sort-Object {[version]$_} -Unique)
-Install-XPressionLiberty.ps1:179:    Write-Log INFO "Approved-major releases discovered: $($Versions.Count)"
-Install-XPressionLiberty.ps1:180:    if (-not $Versions) { throw "No IBM Open Liberty $RequiredMajorVersion.x release
-was discovered." }
-Install-XPressionLiberty.ps1:181:    return $Versions | Sort-Object {[version]$_} -Descending | Select-Object -First 1
-Install-XPressionLiberty.ps1:184:function Get-LibertyRuntimeVersion {
-Install-XPressionLiberty.ps1:188:    $VersionResult = Invoke-TimedProcess $ProductInfo @('version') "Liberty version
-validation: $RuntimePath" 300 -AllowFailure
-Install-XPressionLiberty.ps1:189:    $Match =
-[regex]::Match($VersionResult.Text,'(?<!\d)(?<version>\d{2}\.\d+\.\d+\.\d+)(?!\d)')
-Install-XPressionLiberty.ps1:190:    if ($VersionResult.ExitCode -eq 0 -and $Match.Success) { return
-$Match.Groups['version'].Value }
-Install-XPressionLiberty.ps1:322:$ArchivePath=Join-Path $env:TEMP 'openliberty-download.zip'
-Install-XPressionLiberty.ps1:323:$StagePath=Join-Path $env:TEMP "openliberty-$RunId"
-Install-XPressionLiberty.ps1:339:    $SelectedLibertyVersion=Get-LatestApprovedLibertyRelease
-$LibertyConfig.IbmReleaseIndexUri $LibertyConfig.RequiredMajorVersion
-Install-XPressionLiberty.ps1:340:
-$ArchiveName=([string]$LibertyConfig.ArchiveNamePattern).Replace('{version}',$SelectedLibertyVersion)
-Install-XPressionLiberty.ps1:341:
-$DownloadUri=([string]$LibertyConfig.IbmReleaseIndexUri).TrimEnd('/')+"/$SelectedLibertyVersion/$ArchiveName"
-Install-XPressionLiberty.ps1:342:    $InstalledLibertyVersionBefore=Get-LibertyRuntimeVersion
-$LibertyConfig.LibertyHome
-Install-XPressionLiberty.ps1:343:    Write-Log INFO "Selected Liberty version: $SelectedLibertyVersion"
-Install-XPressionLiberty.ps1:344:    Write-Log INFO "Installed Liberty version before run:
-$InstalledLibertyVersionBefore"
-Install-XPressionLiberty.ps1:347:    $InstallRequired=(-not
-$InstalledLibertyVersionBefore)-or([version]$InstalledLibertyVersionBefore-lt[version]$SelectedLibertyVersion)
-Install-XPressionLiberty.ps1:353:    if($InstallRequired){Expand-LoggedArchive $ArchivePath
-$StagePath;$StagedRuntime=Join-Path $StagePath 'wlp';$StagedVersion=Get-LibertyRuntimeVersion
-$StagedRuntime;if($StagedVersion-ne$SelectedLibertyVersion){throw "Staged version '$StagedVersion' does not match
-selected '$SelectedLibertyVersion'."};Write-Log INFO "Staged runtime verified: $StagedVersion"}else{Write-Log INFO
-'SKIPPED: no archive expansion required.'}
-Install-XPressionLiberty.ps1:378:    $InstalledLibertyVersionAfter=Get-LibertyRuntimeVersion $LibertyConfig.LibertyHome
-Install-XPressionLiberty.ps1:379:    if(-not $InstalledLibertyVersionAfter -or
-([version]$InstalledLibertyVersionAfter).Major-ne[int]$LibertyConfig.RequiredMajorVersion){throw 'Installed Liberty
-release verification failed.'}
-Install-XPressionLiberty.ps1:394:    @('FINAL STATUS: SUCCESS','ResultCode=0',"Environment=$Environment",'JavaPreCheck=
-PASS',"JavaVersion=$($JavaEvidence.Version)","JavaExecutable=$($JavaEvidence.Executable)","LibertyVersion=$InstalledLib
-ertyVersionAfter","HealthServer=$HealthServerName",'HealthStatus=running',"HealthUrl=$HealthUrl","ArchiveSHA256=$Archiv
-eSha256","Configuration=$ConfigurationPath","ConfigurationBackup=$BackupPath","RuntimeBackup=$RuntimeBackupPath","Log=$
-LogFile","Transcript=$TranscriptFile")|Set-Content $ResultFile -Encoding UTF8
+xpression-patch-DEV-p04-run.log:13:BuildVersion: 10.0.26100.33822
+xpression-patch-DEV-p04-run.log:22:Before: VersionNumber=23.4.1.13 Label=xPRS_BUILD_23.4.1.13.170
+xpression-patch-DEV-p04-run.log:26:PASS  Backed up 171 top-level files from D:\Shared\xPression to
+D:\Install\xPression23.4.1\p04\backup-shared-20261211-111739
+xpression-patch-DEV-p04-run.log:27:PASS  Set INSTALLER_UI=silent in
+D:\Install\xPression23.4.1\p04\response\installer.properties
+xpression-patch-DEV-p04-run.log:44:BuildVersion: 10.0.26100.33822
+xpression-patch-DEV-p04-run.log:70:BuildVersion: 10.0.26100.33822
+xpression-patch-DEV-p04-run.log:79:Before: VersionNumber=23.4.1.13 Label=xPRS_BUILD_23.4.1.13.170
+xpression-patch-DEV-p04-run.log:83:PASS  Backed up 171 top-level files from D:\Shared\xPression to
+D:\Install\xPression23.4.1\p04\backup-shared-20261211-112245
+xpression-patch-DEV-p04-run.log:84:After:  VersionNumber=23.4.1.14 Label=xPRS_BUILD_23.4.1.14.200
+xpression-patch-DEV-p04-run.log:88:WARN  The patch changed 21 shared file(s). Compare them with
+D:\Install\xPression23.4.1\p04\backup-shared-20261211-112245 before the service starts:
 
 
-PS D:\xpression_git\scripts\Core>
-PS D:\xpression_git\scripts\Core>
-PS D:\xpression_git\scripts\Core> Select-String .\Install-xPressionStack.ps1 -Pattern 'LibertyVersion|PatchNumber|Install-Liberty'
+PS L:\xPression\install> Select-String .\Install-xPressionStack-DEV-20261211*.log -Pattern 'Database|RepositoryUpgrade|SUCCESS|FAILED'
 
-Install-xPressionStack.ps1:31:    [int[]]$PatchNumbers = @(),
-Install-xPressionStack.ps1:591:            Install = [scriptblock]::Create("Invoke-InstallScript -Name
-'Install-ContentRepositoryUpgrade.ps1' -Arguments @('-Environment', '$Environment', '-RepositoryRoot', '$RepoRoot',
-'-PatchNumber', '$Number', '-PatchMediaRoot', '$PatchMediaRoot')")
-Install-xPressionStack.ps1:598:        Install = [scriptblock]::Create("Invoke-InstallScript -Name
-'Install-xPressionPatch.ps1' -Arguments @('-Environment', '$Environment', '-PatchNumber', '$Number',
-'-PatchMediaRoot', '$PatchMediaRoot', '-RepoRoot', '$RepoRoot')")
-Install-xPressionStack.ps1:606:    foreach ($Number in @($PatchNumbers)) {
-Install-xPressionStack.ps1:615:if (@($PatchNumbers).Count -eq 0) {
-Install-xPressionStack.ps1:616:    $PatchNumbers = @(Get-NewestPatchNumberFromMedia -PatchMediaRoot $PatchMediaRoot)
-Install-xPressionStack.ps1:620:    foreach ($Number in @($PatchNumbers)) {
-Install-xPressionStack.ps1:621:        $Generator = Find-PatchFile -Roots @(Join-Path $PatchMediaRoot 'Database')
--PatchNumber $Number -NamePattern '^xp2341_p\d+_crscriptgenerator\.zip$' -Optional
-Install-xPressionStack.ps1:633:$PatchSteps = @(foreach ($Number in @($PatchNumbers)) {
-Install-xPressionStack.ps1:656:    @{ Title = 'IBM WebSphere Liberty on Open Liberty 25.0.0.12'; Check = {
-Test-Liberty }; Install = { Invoke-InstallScript -Name 'Install-Liberty.ps1' -Arguments @('-MediaRoot', $MediaRoot) } }
-Install-xPressionStack.ps1:677:    @{ Title = 'Liberty configuration and EAR files'; Check = { Test-Artifacts };
-Install = { Invoke-InstallScript -Name 'Deploy-xPressionArtifacts.ps1' -Arguments @('-RepoRoot', $RepoRoot,
-'-Environment', $Environment, '-PatchNumber', "$(Get-LastAppliedPatch)", '-PatchMediaRoot', $PatchMediaRoot) } }
+Install-xPressionStack-DEV-20261211-111435.log:21:content repository generator: newest is p04 from
+\\apps01\serversoftware$\xpression\software\xpression\Database\xp2341_p04_crscriptgenerator.zip (12/11/2026 8:16:25
+AM).
+Install-xPressionStack-DEV-20261211-111435.log:23:Content repository script for p04:
+\\apps01\serversoftware$\xpression\software\xpression\Database\xp2341_p04_crscriptgenerator.zip
+Install-xPressionStack-DEV-20261211-111435.log:162:Piece 10 of 14  Content repository database upgrade
+Install-xPressionStack-DEV-20261211-111435.log:166:Install asks whether this environment is ready to start. The
+database changes only when the answer is yes.
+Install-xPressionStack-DEV-20261211-111435.log:173:Running Install-ContentRepositoryUpgrade.ps1
+Install-xPressionStack-DEV-20261211-111435.log:177:Database:    xpresscr on devsql28.aaalife.com,1433
+Install-xPressionStack-DEV-20261211-111435.log:178:This changes that database. It runs only when this environment is
+ready to start.
+Install-xPressionStack-DEV-20261211-111435.log:184:CRGenerator did not write an upgrade script. Database xpresscr was
+not changed. Version = 23.4SP1 Patch 3
+Install-xPressionStack-DEV-20261211-111435.log:185:At
+D:\xpression_git\scripts\Core\Install-ContentRepositoryUpgrade.ps1:259 char:5
+Install-xPressionStack-DEV-20261211-111435.log:186:+     throw "CRGenerator did not write an upgrade script. Database
+$($t ...
+Install-xPressionStack-DEV-20261211-111435.log:189:    + FullyQualifiedErrorId : CRGenerator did not write an upgrade
+script. Database xpresscr was not changed. Version
+Install-xPressionStack-DEV-20261211-111435.log:192:PS>TerminatingError(): "Install-ContentRepositoryUpgrade.ps1 exited
+with code 1."
+Install-xPressionStack-DEV-20261211-111435.log:193:>> TerminatingError(): "Install-ContentRepositoryUpgrade.ps1 exited
+with code 1."
+Install-xPressionStack-DEV-20261211-111435.log:194:Install-ContentRepositoryUpgrade.ps1 exited with code 1.
+Install-xPressionStack-DEV-20261211-111435.log:197:Piece 10 of 14  Content repository database upgrade
+Install-xPressionStack-DEV-20261211-111435.log:201:Install asks whether this environment is ready to start. The
+database changes only when the answer is yes.
+Install-xPressionStack-DEV-20261211-111435.log:203:The install ran, and the check still failed.
+Install-xPressionStack-DEV-20261211-111435.log:224:Piece 12 of 14  xPression patch p04 database upgrade
+Install-xPressionStack-DEV-20261211-111435.log:234:Running Install-ContentRepositoryUpgrade.ps1
+Install-xPressionStack-DEV-20261211-111435.log:238:Database:    xpresscr on devsql28.aaalife.com,1433
+Install-xPressionStack-DEV-20261211-111435.log:239:This changes that database. It runs only when this environment is
+ready to start.
+Install-xPressionStack-DEV-20261211-111435.log:241:PASS  CR generator patch package:
+\\apps01\serversoftware$\xpression\software\xpression\Database\xp2341_p04_crscriptgenerator.zip
+Install-xPressionStack-DEV-20261211-111435.log:245:CRGenerator did not write an upgrade script. Database xpresscr was
+not changed. Version = 23.4SP1 Patch 3
+Install-xPressionStack-DEV-20261211-111435.log:246:At
+D:\xpression_git\scripts\Core\Install-ContentRepositoryUpgrade.ps1:259 char:5
+Install-xPressionStack-DEV-20261211-111435.log:247:+     throw "CRGenerator did not write an upgrade script. Database
+$($t ...
+Install-xPressionStack-DEV-20261211-111435.log:250:    + FullyQualifiedErrorId : CRGenerator did not write an upgrade
+script. Database xpresscr was not changed. Version
+Install-xPressionStack-DEV-20261211-111435.log:253:PS>TerminatingError(): "Install-ContentRepositoryUpgrade.ps1 exited
+with code 1."
+Install-xPressionStack-DEV-20261211-111435.log:254:>> TerminatingError(): "Install-ContentRepositoryUpgrade.ps1 exited
+with code 1."
+Install-xPressionStack-DEV-20261211-111435.log:255:Install-ContentRepositoryUpgrade.ps1 exited with code 1.
+Install-xPressionStack-DEV-20261211-111435.log:258:Piece 12 of 14  xPression patch p04 database upgrade
+Install-xPressionStack-DEV-20261211-111435.log:263:The install ran, and the check still failed.
+Install-xPressionStack-DEV-20261211-111435.log:290:patch.exe for the xPression server failed with exit code 1. Do not
+restart the service until this is resolved.
+Install-xPressionStack-DEV-20261211-111435.log:292:+             throw "patch.exe for the xPression server failed with
+exi ...
+Install-xPressionStack-DEV-20261211-111435.log:295:    + FullyQualifiedErrorId : patch.exe for the xPression server
+failed with exit code 1. Do not restart the service u
+Install-xPressionStack-DEV-20261211-111435.log:308:The install ran, and the check still failed.
+Install-xPressionStack-DEV-20261211-111435.log:383:A database or patch piece did not pass. Install creates the service
+but does not start it.
+Install-xPressionStack-DEV-20261211-111435.log:411:A database or patch piece did not pass. Install creates the service
+but does not start it.
+Install-xPressionStack-DEV-20261211-111435.log:413:The install ran, and the check still failed.
+Install-xPressionStack-DEV-20261211-111435.log:436:A database or patch piece did not pass. Install creates the service
+but does not start it.
+Install-xPressionStack-DEV-20261211-111435.log:438:The install ran, and the check still failed.
+Install-xPressionStack-DEV-20261211-111435.log:454:CONTINUED WITHOUT A PASSING CHECK  Content repository database
+upgrade
+Install-xPressionStack-DEV-20261211-111435.log:456:CONTINUED WITHOUT A PASSING CHECK  xPression patch p04 database
+upgrade
+Install-xPressionStack-DEV-20261211-113857.log:21:content repository generator: newest is p04 from
+\\apps01\serversoftware$\xpression\software\xpression\Database\xp2341_p04_crscriptgenerator.zip (12/11/2026 8:16:25
+AM).
+Install-xPressionStack-DEV-20261211-113857.log:23:Content repository script for p04:
+\\apps01\serversoftware$\xpression\software\xpression\Database\xp2341_p04_crscriptgenerator.zip
+Install-xPressionStack-DEV-20261211-113857.log:162:Piece 10 of 14  Content repository database upgrade
+Install-xPressionStack-DEV-20261211-113857.log:166:Install asks whether this environment is ready to start. The
+database changes only when the answer is yes.
+Install-xPressionStack-DEV-20261211-113857.log:189:Piece 12 of 14  xPression patch p04 database upgrade
+Install-xPressionStack-DEV-20261211-113857.log:228:A database or patch piece did not pass. Install creates the service
+but does not start it.
+Install-xPressionStack-DEV-20261211-113857.log:253:A database or patch piece did not pass. Install creates the service
+but does not start it.
+Install-xPressionStack-DEV-20261211-113857.log:255:The install ran, and the check still failed.
+Install-xPressionStack-DEV-20261211-113857.log:271:CONTINUED WITHOUT A PASSING CHECK  Content repository database
+upgrade
+Install-xPressionStack-DEV-20261211-113857.log:273:CONTINUED WITHOUT A PASSING CHECK  xPression patch p04 database
+upgrade
 
 
-PS D:\xpression_git\scripts\Core> Select-String .\Install-xPressionPatch.ps1 -Pattern 'PatchNumber|23\.4\.1\.14\.200'
-
-Install-xPressionPatch.ps1:11:    [int]$PatchNumber = 0,
-Install-xPressionPatch.ps1:42:if ($PatchNumber -lt 1) {
-Install-xPressionPatch.ps1:43:    $PatchNumber = Get-NewestPatchNumberFromMedia -PatchMediaRoot $PatchMediaRoot
-Install-xPressionPatch.ps1:46:$Tag = 'p{0:D2}' -f $PatchNumber
-Install-xPressionPatch.ps1:104:        if ($PatchNumber -ne 3) { throw 'PatchAlreadyApplied is only set up for p03.' }
-Install-xPressionPatch.ps1:111:    $serverZip = Find-PatchFile -Roots @(Join-Path $PatchMediaRoot 'Patch')
--PatchNumber $PatchNumber -NamePattern '^xp2341_p\d+_xpression_server_patch_installer_windows\.zip$'
-Install-xPressionPatch.ps1:208:    $ears = Get-PatchEars -PatchNumber $PatchNumber -PatchMediaRoot $PatchMediaRoot
-
-
-PS D:\xpression_git\scripts\Core>
+PS L:\xPression\install>
