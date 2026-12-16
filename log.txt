@@ -1,93 +1,35 @@
-PS D:\xpression_git\environments\prod> (Import-PowerShellDataFile .\PROD.psd1).keys
-CacheEnabled
-Batch
-LdapMemberAttribute
-LibertyKeystoreSecretRef
-MigrationServerUserSecretRef
-SqlPort
-LogRoot
-XResponseInteractiveUrl
-XDashboardInteractiveUrl
-JavaTrustStoreType
-MigrationServerSocketPort
-LdapAdminDnSecretRef
-SharedPropertyOverrides
-LdapServerUrl
-ServiceAccount
-XDashboardBatchUrl
-JavaHome
-ServiceAccountSecretRef
-XPressionHome
-LdapUserFilter
-LibertyHome
-CacheRoot
-MigrationServerContext
-ServersXml
-LdapInitialContextFactory
-XPression
-LdapGroupFilter
-RepositoryUser
-Keeper
-RepositoryDatabase
-CacheMaxItems
-XAdminBatchUrl
-MigrationServerUrl
-LdapAdminPwdSecretRef
-MigrationServerPasswordSecretRef
-RepositorySecretRef
-LdapNameContext
-CacheCleanupIntervalMinutes
-SqlServer
-LdapUserMode
-Liberty
-XResponseBatchUrl
-NodeCacheMode
-QuartzThreadCount
-LdapPort
-CertificatesComplete
-LdapNameAttribute
-LibertyServerName
-XAdminInteractiveUrl
-LdapGroupContext
-CacheExpirationMinutes
-MigrationServerEndpointDecision
-MigrationServerName
-PS D:\xpression_git\environments\prod>
-PS D:\xpression_git> Select-String -Path .\README.md -Pattern 'Patch 4|P0423.4.1.14.200|certified|25.0.0.12'
-
-README.md:7:Manual dashboard publish works. Scheduled jobs do not run: the scheduler now starts on patch 3, but each
-scheduled job still fails with error 6017. OpenText has not listed Open Liberty as a certified application server for
-xPression 23.4. That question, and the scheduled job failure, are open on case CS0720813. Batch processing is enabled
-on `devxpression03`. `Policy_Print_2` failed on 9 December on BDT `Term_01` with a JDOM class-not-found error
-(CS0724584). The 9 December status update below has the batch, Policy Print, Word compile, and migration details.
-README.md:16:| Application server | IBM WebSphere Liberty on the Open Liberty 25.0.0.12 kernel, server directory
-`D:\Liberty\wlp\usr\servers\xpression` |
-README.md:28:## Patch 4 (P04) Preparation (11 December 2026)
-README.md:30:OpenText released **xPression 23.4 SP1 Patch 4 (P04)** on 11 December 2026. Key items for P04
-installation and validation:
-README.md:34:- **Liberty `server.xml` features:** `config/liberty/server.xml` and
-`templates/liberty/server.xml.template` now include `<feature>mail-2.1</feature>` (`5896192`, Web Archive to File
-`StreamProvider` fix) and `<feature>xmlWS-4.0</feature>` (`5950029`, SOAP SAAJ Meta-Factory fix). Running Open Liberty
-`25.0.0.12` covers CVE-2025-7962 for `mail-2.1`.
-README.md:37:- **Word 365 certification:** Word 365 version 2610 (build `20527.20194`) is certified with P04 (no
-client-side changes required).
-README.md:56:On 25 November 2026 OpenText said Open Liberty is not listed as certified for xPression 23.4.
-Certification of the running 25.0.0.12 build is unresolved. Do not describe Liberty as an OpenText-certified target
-until the case says otherwise.
-README.md:76:The OpenText 23.4 SP1 release notes list IBM Liberty 25.0.0.10 with IBM JDK 21 as the supported
-application server on Windows Server 2025. DEV runs Liberty 25.0.0.12.
-README.md:96:- **Policy Print JDOM failure (CS0724584) and xDesign Word VB compile error (CS0724659):**
-`Policy_Print_2` (11:02, 13:08, 13:18) failed on BDT `Term_01` with `NoClassDefFoundError: org.jdom.JDOMException`
-(`BATRUN3150`). Because Step 1 aborted fatally, `BatchRunner2` immediately invoked `Post_Batch.bat`, which deleted
-`D:\Shared\xPression\CustomerData\policy.xml` while `StandardInstantiationWorker_2` was still mid-document
-(`FileNotFoundException`) and logged `robocopy` error 16 because no output folder was created (`\\devpfish02\data\`
-share access itself is working). Recompiling `Term_01` in xDesign is blocked by the 64-bit Word VB `Declare` compile
-error (CS0724659). An update to the certified Word build (Microsoft 365 2609 Monthly Channel, version `20430.20180`)
-has been requested on `prdxprjmp04`.
-
-
-PS D:\xpression_git>
-
 PS D:\xpression_git>
 PS D:\xpression_git> dir D:\Install -Recurse -Filter "*p04*" -File
-PS D:\xpression_git>
+PS D:\xpression_git> cd D:\xpression_git\environments\prod
+PS D:\xpression_git\environments\prod> $p = Import-PowerShellDataFile .\PROD.psd1
+PS D:\xpression_git\environments\prod> $p.JavaHome
+C:\Program Files\Semeru\jdk-21.0.13.0-openj9\
+PS D:\xpression_git\environments\prod> $p.LivertyHome
+PS D:\xpression_git\environments\prod> $p.Liverty.Keys
+PS D:\xpression_git\environments\prod> $p.XPression.Keys
+BatchClientEarName
+LibertyServerXml
+SilentResponseCaptureSource
+LibertyServerAppsPath
+LibertyClientPath
+BaseMediaPath
+SilentResponseFile
+StartLibertyAfterInstall
+Version
+VendorInstallerArguments
+JdbcRoot
+TimeoutMinutes
+XPressionEarName
+JdbcJarPattern
+XPressionHome
+LibertyApplicationArchive
+LibertyHome
+LibertyServerRoot
+LibertyServerName
+LogRoot
+StagingRoot
+InstallRoot
+ServerInstallerName
+PS D:\xpression_git\environments\prod> $p.JavaTrustStoreType
+Windows-ROOT
+PS D:\xpression_git\environments\prod>
