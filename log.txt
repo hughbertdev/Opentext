@@ -1,57 +1,28 @@
-PS C:\Users\p93060> Get-ChildItem "D:\xpression_git\environments"
+PS D:\xpression_git\runbooks> Get-Content README_Runbooks.md
+# xPression Modernization
 
+Current DEV status as of 9 December 2026 is in the repository `README.md`. DEV is on 23.4 SP1 Patch 3 on `devxpression03`. Manual dashboard publish works. The scheduler starts, but scheduled jobs still fail with error 6017 (CS0720813). Batch processing is enabled. `Policy_Print_2` failed on 9 December on BDT `Term_01` with a JDOM class-not-found error (CS0724584), and recompiling that document is blocked by the 64-bit Word VB error (CS0724659). Open Liberty is not listed as certified for xPression 23.4. The README section "After a patch installer run" lists what `patch.exe` overwrites in `D:\Shared\xPression` and how the patch script restores it.
 
-    Directory: D:\xpression_git\environments
+Standard paths on `devxpression03`:
 
+- Binaries: `D:\Binaries`
+- Java: `C:\Program Files\Semeru\jdk-21.0.13.0-openj9` (IBM Semeru 21 OpenJ9)
+- Liberty: `D:\Liberty\wlp`, server `D:\Liberty\wlp\usr\servers\xpression`
+- xPression home: `D:\Shared\xPression`
+- Evidence and logs: `L:\xPression`
 
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
-d-----        12/15/2026   2:09 PM                dev
-d-----        10/31/2026  11:56 AM                prd
-d-----        12/15/2026   2:09 PM                prod
-d-----        12/15/2026   2:09 PM                test
-d-----        10/31/2026  11:56 AM                tst
+Java and Liberty use the Microsoft Windows certificate store through `Windows-ROOT` plus `trustStore=NONE`. Do not reference Java cacerts or jssecacerts files. `jvm.options` also sets `DTMManager` to `org.apache.xml.dtm.ref.DTMManagerDefault`, one option per line.
 
+Application logs go to `L:\xPression\logs`. Liberty logs go to `L:\xPression\Liberty\xPression\logs`. After a patch, run `scripts\Core\Test-xPressionHealth.ps1` to confirm both. Per-run `Job_*Date.log` files follow the Job Log Path on the xDashboard job definition.
 
-PS C:\Users\p93060> Get-ChildItem "D:\xpression_git\runbooks"
+Promotion is DEV, then TST, then PRD, using merge requests, protected tags, peer review, successful pipelines, and immutable artifacts. No secrets are stored in Git.
 
+OpenText case CS0720813 covers the Quartz error 6017. Scheduled jobs fail on Liberty even though the scheduler starts. Manual dashboard runs work. OpenText case CS0724584 covers the JDOM `ClassNotFoundException` in old-package assembly. On 9 December it was reproduced on `Policy_Print_2` / `Term_01` (`BATRUN3150`). CS0724659 blocks recompiling that document in xDesign until Word on `prdxprjmp04` is the certified build. CS0725341 covers the batch service (`EnableBatchServiceProcessor=true` on DEV, and in the DEV, TEST, and PROD environment files). CS0725895 covers the migration listener on port 5678 and is not on a Jira card. The 6 December email is no longer the latest update.
 
-    Directory: D:\xpression_git\runbooks
+## P04 Preparation (11 December 2026)
 
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----        10/31/2026  11:56 AM            237 README_Install_Scripts.txt
--a----        12/11/2026  11:05 AM           3523 README_Runbooks.md
--a----        10/31/2026  11:56 AM          41269 xPression_Complete_Installation_and_Operations_Runbook.docx
--a----        10/31/2026  11:56 AM          40424 xPression_Complete_Install_Runbook_v1.1.docx
--a----        10/31/2026  11:56 AM          38886 xPression_Silent_Install_and_EAR_Staging_Runbook.docx
-
-
-PS C:\Users\p93060> Get-ChildItem "D:\xpression_git\evidence"
-
-
-    Directory: D:\xpression_git\evidence
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
-d-----         11/9/2026   4:13 PM                CFG-013
-d-----         11/9/2026   1:32 PM                ConfigurationDeployments
-d-----         11/7/2026  11:24 AM                DEV
--a----        11/12/2026  12:41 PM          35273 AbstractEJBServiceLocatorImpl-javap.txt
--a----        11/12/2026  12:04 PM         142489 CREJBHelper-javap.txt
--a----        11/12/2026  12:21 PM          13482 EJBServiceLocatorFactory-javap.txt
--a----         11/9/2026  12:03 PM           4513 JAR_Entry_Dependency_Context.csv
--a----         11/9/2026  11:52 AM         583134 JAR_Entry_Matches.csv
--a----         11/9/2026  11:59 AM           3467 JAR_Entry_xPression_Review.csv
--a----         11/9/2026  11:57 AM          11364 JAR_Match_Summary.csv
--a----         11/9/2026  11:57 AM          22534 JAR_Match_Term_Summary.csv
--a----         11/9/2026  12:04 PM          44422 UniArch_CommonService_JDeps.csv
--a----         11/9/2026  12:00 PM           1300 UniArch_CommonService_Security_Entries.csv
--a----        11/12/2026  12:39 PM          15416 WebSphereEJBServiceLocatorImpl-javap.txt
--a----        11/10/2026   4:59 PM            124 xPression-Log-Package-DEVXPRESSION03-20261110-165816.zip.sha256.txt
--a----        11/10/2026   4:59 PM        1002597 xPression-Log-Package-DEVXPRESSION03-20261110-165816.zip.txt
-
-
-PS C:\Users\p93060>
+- **Media folders:** `Patch\xp2341_p04_xpression_server_patch_installer_windows.zip`, `Applications\xp2341_p04_liberty_ee.zip`, and `Database\xp2341_p04_crscriptgenerator.zip`. The same `xp2341_pNN_...` names are used for other patches. The highest `pNN` wins, then the newest file date. The patch install copies the server and client EARs from the Liberty zip. The database step runs when `xp2341_pNN_crscriptgenerator.zip` for that patch is in `Database`. Pass `-PatchNumbers 4` or `-PatchNumber 4` to pin P04.
+- **Liberty features:** `server.xml` includes `<feature>mail-2.1</feature>` and `<feature>xmlWS-4.0</feature>` for P04 (`5896192`, `5950029`).
+- **Batch auth:** `BatchServiceAuthorizedUsersAndGroups` uses semicolons (`;`) for multiple entries (`5939822`).
+- **xWord workstation step (`5921246`):** Update `xPressoWord.config` (`RelativeClassPath` line 6) from `jaxb-runtime-4.0.5.jar` to `jaxb-runtime-4.0.9.jar;lib/jaxb-core-4.0.9.jar`.
+- **Re-test after P04:** Verify scheduled repository jobs (Error 6017 / CS0720813, `5939248`) and Word 365 2610 (`20527.20194`) certification.
