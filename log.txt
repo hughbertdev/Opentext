@@ -1,28 +1,93 @@
-PS D:\xpression_git\runbooks> Get-Content README_Runbooks.md
-# xPression Modernization
+PS D:\xpression_git\environments\prod> (Import-PowerShellDataFile .\PROD.psd1).keys
+CacheEnabled
+Batch
+LdapMemberAttribute
+LibertyKeystoreSecretRef
+MigrationServerUserSecretRef
+SqlPort
+LogRoot
+XResponseInteractiveUrl
+XDashboardInteractiveUrl
+JavaTrustStoreType
+MigrationServerSocketPort
+LdapAdminDnSecretRef
+SharedPropertyOverrides
+LdapServerUrl
+ServiceAccount
+XDashboardBatchUrl
+JavaHome
+ServiceAccountSecretRef
+XPressionHome
+LdapUserFilter
+LibertyHome
+CacheRoot
+MigrationServerContext
+ServersXml
+LdapInitialContextFactory
+XPression
+LdapGroupFilter
+RepositoryUser
+Keeper
+RepositoryDatabase
+CacheMaxItems
+XAdminBatchUrl
+MigrationServerUrl
+LdapAdminPwdSecretRef
+MigrationServerPasswordSecretRef
+RepositorySecretRef
+LdapNameContext
+CacheCleanupIntervalMinutes
+SqlServer
+LdapUserMode
+Liberty
+XResponseBatchUrl
+NodeCacheMode
+QuartzThreadCount
+LdapPort
+CertificatesComplete
+LdapNameAttribute
+LibertyServerName
+XAdminInteractiveUrl
+LdapGroupContext
+CacheExpirationMinutes
+MigrationServerEndpointDecision
+MigrationServerName
+PS D:\xpression_git\environments\prod>
+PS D:\xpression_git> Select-String -Path .\README.md -Pattern 'Patch 4|P0423.4.1.14.200|certified|25.0.0.12'
 
-Current DEV status as of 9 December 2026 is in the repository `README.md`. DEV is on 23.4 SP1 Patch 3 on `devxpression03`. Manual dashboard publish works. The scheduler starts, but scheduled jobs still fail with error 6017 (CS0720813). Batch processing is enabled. `Policy_Print_2` failed on 9 December on BDT `Term_01` with a JDOM class-not-found error (CS0724584), and recompiling that document is blocked by the 64-bit Word VB error (CS0724659). Open Liberty is not listed as certified for xPression 23.4. The README section "After a patch installer run" lists what `patch.exe` overwrites in `D:\Shared\xPression` and how the patch script restores it.
+README.md:7:Manual dashboard publish works. Scheduled jobs do not run: the scheduler now starts on patch 3, but each
+scheduled job still fails with error 6017. OpenText has not listed Open Liberty as a certified application server for
+xPression 23.4. That question, and the scheduled job failure, are open on case CS0720813. Batch processing is enabled
+on `devxpression03`. `Policy_Print_2` failed on 9 December on BDT `Term_01` with a JDOM class-not-found error
+(CS0724584). The 9 December status update below has the batch, Policy Print, Word compile, and migration details.
+README.md:16:| Application server | IBM WebSphere Liberty on the Open Liberty 25.0.0.12 kernel, server directory
+`D:\Liberty\wlp\usr\servers\xpression` |
+README.md:28:## Patch 4 (P04) Preparation (11 December 2026)
+README.md:30:OpenText released **xPression 23.4 SP1 Patch 4 (P04)** on 11 December 2026. Key items for P04
+installation and validation:
+README.md:34:- **Liberty `server.xml` features:** `config/liberty/server.xml` and
+`templates/liberty/server.xml.template` now include `<feature>mail-2.1</feature>` (`5896192`, Web Archive to File
+`StreamProvider` fix) and `<feature>xmlWS-4.0</feature>` (`5950029`, SOAP SAAJ Meta-Factory fix). Running Open Liberty
+`25.0.0.12` covers CVE-2025-7962 for `mail-2.1`.
+README.md:37:- **Word 365 certification:** Word 365 version 2610 (build `20527.20194`) is certified with P04 (no
+client-side changes required).
+README.md:56:On 25 November 2026 OpenText said Open Liberty is not listed as certified for xPression 23.4.
+Certification of the running 25.0.0.12 build is unresolved. Do not describe Liberty as an OpenText-certified target
+until the case says otherwise.
+README.md:76:The OpenText 23.4 SP1 release notes list IBM Liberty 25.0.0.10 with IBM JDK 21 as the supported
+application server on Windows Server 2025. DEV runs Liberty 25.0.0.12.
+README.md:96:- **Policy Print JDOM failure (CS0724584) and xDesign Word VB compile error (CS0724659):**
+`Policy_Print_2` (11:02, 13:08, 13:18) failed on BDT `Term_01` with `NoClassDefFoundError: org.jdom.JDOMException`
+(`BATRUN3150`). Because Step 1 aborted fatally, `BatchRunner2` immediately invoked `Post_Batch.bat`, which deleted
+`D:\Shared\xPression\CustomerData\policy.xml` while `StandardInstantiationWorker_2` was still mid-document
+(`FileNotFoundException`) and logged `robocopy` error 16 because no output folder was created (`\\devpfish02\data\`
+share access itself is working). Recompiling `Term_01` in xDesign is blocked by the 64-bit Word VB `Declare` compile
+error (CS0724659). An update to the certified Word build (Microsoft 365 2609 Monthly Channel, version `20430.20180`)
+has been requested on `prdxprjmp04`.
 
-Standard paths on `devxpression03`:
 
-- Binaries: `D:\Binaries`
-- Java: `C:\Program Files\Semeru\jdk-21.0.13.0-openj9` (IBM Semeru 21 OpenJ9)
-- Liberty: `D:\Liberty\wlp`, server `D:\Liberty\wlp\usr\servers\xpression`
-- xPression home: `D:\Shared\xPression`
-- Evidence and logs: `L:\xPression`
+PS D:\xpression_git>
 
-Java and Liberty use the Microsoft Windows certificate store through `Windows-ROOT` plus `trustStore=NONE`. Do not reference Java cacerts or jssecacerts files. `jvm.options` also sets `DTMManager` to `org.apache.xml.dtm.ref.DTMManagerDefault`, one option per line.
-
-Application logs go to `L:\xPression\logs`. Liberty logs go to `L:\xPression\Liberty\xPression\logs`. After a patch, run `scripts\Core\Test-xPressionHealth.ps1` to confirm both. Per-run `Job_*Date.log` files follow the Job Log Path on the xDashboard job definition.
-
-Promotion is DEV, then TST, then PRD, using merge requests, protected tags, peer review, successful pipelines, and immutable artifacts. No secrets are stored in Git.
-
-OpenText case CS0720813 covers the Quartz error 6017. Scheduled jobs fail on Liberty even though the scheduler starts. Manual dashboard runs work. OpenText case CS0724584 covers the JDOM `ClassNotFoundException` in old-package assembly. On 9 December it was reproduced on `Policy_Print_2` / `Term_01` (`BATRUN3150`). CS0724659 blocks recompiling that document in xDesign until Word on `prdxprjmp04` is the certified build. CS0725341 covers the batch service (`EnableBatchServiceProcessor=true` on DEV, and in the DEV, TEST, and PROD environment files). CS0725895 covers the migration listener on port 5678 and is not on a Jira card. The 6 December email is no longer the latest update.
-
-## P04 Preparation (11 December 2026)
-
-- **Media folders:** `Patch\xp2341_p04_xpression_server_patch_installer_windows.zip`, `Applications\xp2341_p04_liberty_ee.zip`, and `Database\xp2341_p04_crscriptgenerator.zip`. The same `xp2341_pNN_...` names are used for other patches. The highest `pNN` wins, then the newest file date. The patch install copies the server and client EARs from the Liberty zip. The database step runs when `xp2341_pNN_crscriptgenerator.zip` for that patch is in `Database`. Pass `-PatchNumbers 4` or `-PatchNumber 4` to pin P04.
-- **Liberty features:** `server.xml` includes `<feature>mail-2.1</feature>` and `<feature>xmlWS-4.0</feature>` for P04 (`5896192`, `5950029`).
-- **Batch auth:** `BatchServiceAuthorizedUsersAndGroups` uses semicolons (`;`) for multiple entries (`5939822`).
-- **xWord workstation step (`5921246`):** Update `xPressoWord.config` (`RelativeClassPath` line 6) from `jaxb-runtime-4.0.5.jar` to `jaxb-runtime-4.0.9.jar;lib/jaxb-core-4.0.9.jar`.
-- **Re-test after P04:** Verify scheduled repository jobs (Error 6017 / CS0720813, `5939248`) and Word 365 2610 (`20527.20194`) certification.
+PS D:\xpression_git>
+PS D:\xpression_git> dir D:\Install -Recurse -Filter "*p04*" -File
+PS D:\xpression_git>
