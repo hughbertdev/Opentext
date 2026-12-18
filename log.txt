@@ -1,1 +1,76 @@
-https://aaalife-my.sharepoint.com/:f:/p/p91239/IgAPgrHl6B8IQ7jO0X3Al92WAV9atmIgvYaf?xsdata=MDV8MDJ8fGNhYWUzOTU2Y2RiOTQ0ZjcwMGM1MDhkZjVkMjJjNGM0fDI5MDgyMzFlM2M0YjQyYzlhMzlkNmNiM2VlZTBlN2YyfDB8MHw2MzkzMzIwNzYwMjEzNTkxMzd8VW5rbm93bnxWR1ZoYlhOVFpXTjFjbWwwZVZObGNuWnBZMlY4ZXlKRFFTSTZJbFJsWVcxelgwRlVVRk5sY25acFkyVmZVMUJQVEU5R0lpd2lWaUk2SWpBdU1DNHdNREF3SWl3aVVDSTZJbGRwYmpNeUlpd2lRVTRpT2lKUGRHaGxjaUlzSWxkVUlqb3hNWDA9fDF8TDJOb1lYUnpMekU1T20xbFpYUnBibWRmVFdwTk0wMXFRbXROVjBWMFdsUm9iVnBUTURCT1IwMHdURlJuZUZsVVozUk5WRUV3VGxSUk1WbDZRbTFhYlVVMFFIUm9jbVZoWkM1Mk1pOXRaWE56WVdkbGN5OHhOemszTmpFd056azRPVFk1fGI0YTNiYmMzNGZhNTQ1M2VhYWU4MDhkZjVkMjJjNGMzfGQ5MDc2ZjAyNjQ3MDRmNWU5MjZiMWIyMWQ2NDE4MTM0&sdata=dzFNWXRqU0Q2Y2Y3cFM1dWh4OW5ZQzZxcHpmMWw5Y2hDa1pNY2dHOFF3az0%3D&ovuser=2908231e-3c4b-42c9-a39d-6cb3eee0e7f2%2Cp93060%40aaalife.com
+PS L:\xPression\logs> Select-String -Path .\xPression.log -Pattern "local_addr:" -Context 15,10
+
+  xPression.log:967:2026-12-18 10:06:59.309 [Default Executor-thread-55446] 60275473 INFO  Groups - xPression Groups:
+register listener com.docscience.xpression.fontagent.FontUpdateBroadcastListener
+  xPression.log:968:2026-12-18 10:06:59.312 [Default Executor-thread-55446] 60275476 INFO  Groups - xPression Groups:
+register listener com.dsc.uniarch.util.config.XPRSConfigDBUpdateBroadcastListener
+  xPression.log:969:2026-12-18 10:06:59.313 [Default Executor-thread-55446] 60275477 INFO  Groups - xPression Groups:
+register listener com.dsc.uniarch.admin.distributionservice.ServiceStartStopListener
+  xPression.log:970:2026-12-18 10:06:59.315 [pool-10-thread-1] 60275479 INFO  Groups - xPression Groups: preprocess
+agents ...
+  xPression.log:971:2026-12-18 10:06:59.392 [pool-10-thread-1] 60275556 INFO  Groups - xPression Groups: preprocess
+agents finished.
+  xPression.log:972:2026-12-18 10:06:59.402 [pool-10-thread-1] 60275566 INFO  Groups - xPression Groups: init ...
+  xPression.log:973:2026-12-18 10:06:59.402 [pool-10-thread-1] 60275566 INFO  Groups - xPression Groups: channel type
+is Unicast
+  xPression.log:974:2026-12-18 10:06:59.404 [pool-10-thread-1] 60275568 INFO  Groups - xPression Groups: protocal
+definition file is: D:\Shared\xPression\xPressionTCPDefinition.xml
+  xPression.log:975:2026-12-18 10:06:59.584 [Default Executor-thread-55446] 60275748 ERROR  - Error when reset
+usage:Unable to invoke method resetAllUsage.
+  xPression.log:976:2026-12-18 10:06:59.593 [Default Executor-thread-55446] 60275757 INFO  Groups - xPression Groups:
+register listener com.dsc.uniarch.cr.license.LicenseBroadcastListener
+  xPression.log:977:2026-12-18 10:06:59.599 [Default Executor-thread-55446] 60275763 INFO   - Check if system needs CR
+upgrade ...
+  xPression.log:978:2026-12-18 10:06:59.626 [Default Executor-thread-55446] 60275790 INFO   - xPression Version : 23.4
+  xPression.log:979:2026-12-18 10:06:59.626 [Default Executor-thread-55446] 60275790 INFO   - xPression CR Version :
+23.4
+  xPression.log:980:2026-12-18 10:06:59.630 [Default Executor-thread-55446] 60275794 INFO   - renameDeprecatedTables
+done.
+  xPression.log:981:2026-12-18 10:06:59.630 [Default Executor-thread-55446] 60275794 INFO   - No CR upgrade is
+required.
+> xPression.log:982:2026-12-18 10:07:00.062 [pool-10-thread-1] 60276226 INFO  org.jgroups.JChannel - local_addr:
+a8c01470-43ad-48de-b466-d8274c888924, name: TSTXPRESSION04-56061
+  xPression.log:983:2026-12-18 10:07:00.167 [pool-10-thread-1] 60276331 DEBUG org.jgroups.protocols.pbcast.GMS -
+TSTXPRESSION04-56061: sending JOIN(TSTXPRESSION04-56061) to TSTXPRESSION03-43618
+  xPression.log:984:2026-12-18 10:07:00.447 [Default Executor-thread-55361] 60276611 INFO  webservice - xBatch
+Scheduler is starting
+  xPression.log:985:2026-12-18 10:07:00.756 [Default Executor-thread-55361] 60276920 INFO  webservice - xBatch
+Scheduler started
+  xPression.log:986:2026-12-18 10:07:01.718 [jgroups-1297,TSTxPressionGroups,TSTXPRESSION04-63622] 60277882 DEBUG
+org.jgroups.protocols.pbcast.GMS - TSTXPRESSION04-63622: installing view [TSTXPRESSION03-43618|9] (3)
+[TSTXPRESSION03-43618, TSTXPRESSION04-63622, TSTXPRESSION04-56061] (TSTXPRESSION04-56061 joined)
+  xPression.log:987:2026-12-18 10:07:01.720 [Default Executor-thread-55499] 60277884 WARN
+com.isomorphic.validation.Validation - Element is an instance of type Field, which does not inherit from declared
+field type DataSourceField at /DataSource[@ID=DataSourceStore]/operationBindings/0/DataSource[@ID=DBListDS]/DataSource[
+@ID=DBSchema]/DataSource[@ID=DSRegistryListDS]/DataSource[@ID=JVMClassTreeDS]/DataSource[@ID=ScreenLoader]/fields/0
+  xPression.log:988:2026-12-18 10:07:01.720 [Default Executor-thread-55499] 60277884 WARN
+com.isomorphic.validation.Validation - Element is an instance of type Field, which does not inherit from declared
+field type DataSourceField at /DataSource[@ID=DataSourceStore]/operationBindings/0/DataSource[@ID=DBListDS]/DataSource[
+@ID=DBSchema]/DataSource[@ID=DSRegistryListDS]/DataSource[@ID=JVMClassTreeDS]/DataSource[@ID=ScreenLoader]/fields/1
+  xPression.log:989:2026-12-18 10:07:01.723 [pool-10-thread-1] 60277887 DEBUG org.jgroups.protocols.pbcast.GMS -
+TSTXPRESSION04-56061: installing view [TSTXPRESSION03-43618|9] (3) [TSTXPRESSION03-43618, TSTXPRESSION04-63622,
+TSTXPRESSION04-56061] ([TSTXPRESSION03-43618, TSTXPRESSION04-63622, TSTXPRESSION04-56061] joined)
+  xPression.log:990:2026-12-18 10:07:01.835 [Default Executor-thread-55500] 60277999 WARN
+com.isomorphic.validation.Validation - Element is an instance of type Field, which does not inherit from declared
+field type DataSourceField at /DataSource[@ID=DataSourceStore]/operationBindings/0/DataSource[@ID=DBListDS]/DataSource[
+@ID=DBSchema]/DataSource[@ID=DSRegistryListDS]/DataSource[@ID=JVMClassTreeDS]/DataSource[@ID=ScreenLoader]/fields/0
+  xPression.log:991:2026-12-18 10:07:01.836 [Default Executor-thread-55500] 60278000 WARN
+com.isomorphic.validation.Validation - Element is an instance of type Field, which does not inherit from declared
+field type DataSourceField at /DataSource[@ID=DataSourceStore]/operationBindings/0/DataSource[@ID=DBListDS]/DataSource[
+@ID=DBSchema]/DataSource[@ID=DSRegistryListDS]/DataSource[@ID=JVMClassTreeDS]/DataSource[@ID=ScreenLoader]/fields/1
+  xPression.log:992:2026-12-18 10:07:02.230 [Default Executor-thread-55499] 60278394 WARN
+com.isomorphic.validation.Validation - Element is an instance of type Field, which does not inherit from declared
+field type DataSourceField at /DataSource[@ID=DataSourceStore]/operationBindings/0/DataSource[@ID=DBListDS]/DataSource[
+@ID=DBSchema]/DataSource[@ID=DSRegistryListDS]/DataSource[@ID=JVMClassTreeDS]/DataSource[@ID=ViewLoader]/fields/0
+
+
+PS L:\xPression\logs>
+
+PS L:\xPression\logs> Get-Process java | Select Id, StartTime
+
+   Id StartTime
+   -- ---------
+12460
+
+
+PS L:\xPression\logs>
