@@ -39,4 +39,53 @@ Vendor                              12/22/2026 11:47:53 AM
 2026-12-12-09-28-47                 12/11/2026 3:07:07 PM
 
 
-PS D:\Shared\xPression>
+PS D:\Shared\xPression> $f
+Job_1502772000094179758110524305180.log
+PS D:\Shared\xPression> $f = "Job_1502772000156179792660524805180.log"
+PS D:\Shared\xPression> $f
+Job_1502772000156179792660524805180.log
+PS D:\Shared\xPression> Select-String $f -Pattern "BATRUNEXIT|BATRUNJOB_IS_COMPLETE|Job takes"
+
+Job_1502772000156179792660524805180.log:2507:2026-12-22 03:03:58.212 [main] 32084 INFO   - BATRUNJOB_IS_COMPLETE: Job
+has completed.
+Job_1502772000156179792660524805180.log:2508:2026-12-22 03:03:58.213 [main] 32085 INFO   - BATRUNEXIT_W_ERRLEVEL:
+Exiting BatchRunner2 with error level of 2
+Job_1502772000156179792660524805180.log:2509:2026-12-22 03:03:58.213 [main] 32085 INFO   - Job takes 24582 ms.
+
+
+PS D:\Shared\xPression> Select-String $f -Pattern "Error encountered while formatting"
+
+Job_1502772000156179792660524805180.log:1555:2026-12-22 03:03:42.958 [StandardInstantiationWorker_1] 16830 ERROR  -
+[UNIQUE_ID=5076077516POLN01081923]Error encountered while formatting variable [CORRESPONDENCE.AMOUNT_8] - value
+incompatible with format [value=1,634.64].  The variable will not be formatted
+
+
+PS D:\Shared\xPression> Select-String $f -Pattern "Unable to find publish status"
+
+Job_1502772000156179792660524805180.log:2480:2026-12-22 03:03:48.141 [main] 22013 WARN   - Unable to find publish
+status for a queued document. Ensure all queued documents for this job are available before the execution.
+Job_1502772000156179792660524805180.log:2482:2026-12-22 03:03:48.141 [main] 22013 WARN   - Unable to find publish
+status for a queued document. Ensure all queued documents for this job are available before the execution.
+
+
+PS D:\Shared\xPression> (Select-String $f -Pattern "\b(ERROR|FATAL)\s+-").Count
+1
+PS D:\Shared\xPression> Get-Content $f -Tail 15
+2026-12-22 03:03:56.499 [Thread-9] 30371 DEBUG  - readyToTerminate:0,0
+2026-12-22 03:03:57.143 [main] 31015 INFO   - Running script: D:\Shared\xPression\Publish\Output\Toggle_Cache.bat OFF >>D:\Shared\xPression\Publish\Output\Cache_Off.log
+2026-12-22 03:03:58.097 [main] 31969 DEBUG  -
+
+CRTimestampHandler: check if import conflict exists.
+isConflictWithImport = false
+initCRTimestamp = 2017-03-07 10:02:12.592
+readyForPublishCRTimestamp = 2017-03-07 10:02:12.592
+
+2026-12-22 03:03:58.099 [main] 31971 INFO   - Shutdown job detector, current job is complete.
+2026-12-22 03:03:58.099 [Thread-9] 31971 INFO   - Job detect thread [Thread-9] ended.
+2026-12-22 03:03:58.210 [main] 32082 DEBUG  - postBatchCompletedEvent: event posted successfully
+2026-12-22 03:03:58.212 [main] 32084 INFO   - BATRUNJOB_IS_COMPLETE: Job has completed.
+2026-12-22 03:03:58.213 [main] 32085 INFO   - BATRUNEXIT_W_ERRLEVEL: Exiting BatchRunner2 with error level of 2
+2026-12-22 03:03:58.213 [main] 32085 INFO   - Job takes 24582 ms.
+PS D:\Shared\xPression> cd L:\xPression\Liberty\xPression\logs\
+PS L:\xPression\Liberty\xPression\logs> Select-String .\messages.log -Pattern "12/22/26, 3:0[0-9]:.*QuartzSchduler"
+PS L:\xPression\Liberty\xPression\logs>
