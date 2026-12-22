@@ -1,193 +1,42 @@
-PS D:\Shared\xPression\Publish\Output> cd L:\xPression\joblogs\
-PS L:\xPression\joblogs> dir
+PS L:\xPression\joblogs> cd D:\Shared\xPression\
+PS D:\Shared\xPression> dir Job_*.log | Where {$_.LastWriteTime -ge "12/22/2026 03:00" -and $_.LastWriteTime -lt "12/22/2026 03:10"} | Select Name, Length, LastWriteTime
+
+Name                                    Length LastWriteTime
+----                                    ------ -------------
+Job_1502772000156179792660524805180.log 512920 12/22/2026 3:03:58 AM
 
 
-    Directory: L:\xPression\joblogs
+PS D:\Shared\xPression> $p = "\\devpfish02\data\Output\Correspondence"
+PS D:\Shared\xPression> dir "$p\2026-12-22-03-03-51" -Recurse -File | Group Extension | Select Name, Count
+
+Name Count
+---- -----
+.pdf     1
+.ps      2
 
 
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----        12/22/2026  11:50 AM          40041 CorrBatchJob_steps.log
--a----        11/25/2026  12:28 PM        3471283 Job_1502772000001179562763489011100Date.log
--a----         12/2/2026   8:29 AM          66078 Job_1502772000001179621814676511052Date.log
--a----         12/2/2026   8:30 AM          65827 Job_1502772000001179621822713310932Date.log
--a----         12/2/2026   9:37 AM          72767 Job_1502772000001179622226458809544Date.log
--a----         12/2/2026   9:47 AM          72288 Job_1502772000001179622284403106104Date.log
--a----         12/2/2026  11:26 AM          87759 Job_1502772000001179622880033207108Date.log
--a----         12/2/2026  11:42 AM          83284 Job_1502772000001179622972845506108Date.log
--a----         12/2/2026   1:11 PM        3457924 Job_1502772000001179623503712111776Date.log
--a----         12/2/2026   1:19 PM        3457124 Job_1502772000001179623553961002208Date.log
--a----         12/2/2026   1:52 PM         669961 Job_1502772000001179623755461109132Date.log
--a----         12/2/2026   2:26 PM         720014 Job_1502772000001179623959776908908Date.log
--a----         12/2/2026   2:32 PM         736955 Job_1502772000001179623996562101796Date.log
--a----         12/2/2026   2:40 PM         712775 Job_1502772000001179624040549710292Date.log
--a----         12/2/2026   2:57 PM         791398 Job_1502772000001179624142646014012Date.log
--a----         12/3/2026  12:13 PM          68978 Job_1502772000001179631797721112980Date.log
--a----         12/4/2026  10:41 AM          67832 Job_1502772000001179639888849210696Date.log
--a----         12/4/2026  10:44 AM          69001 Job_1502772000001179639907047013192Date.log
--a----         12/4/2026  10:48 AM          65065 Job_1502772000001179639929135313996Date.log
--a----         12/4/2026  10:51 AM          69087 Job_1502772000001179639946177611548Date.log
--a----         12/4/2026  10:52 AM          70040 Job_1502772000001179639956137416832Date.log
--a----         12/4/2026  10:54 AM          70000 Job_1502772000001179639966123310484Date.log
--a----         12/4/2026  10:57 AM          78405 Job_1502772000001179639981749906808Date.log
--a----         12/4/2026  10:59 AM          78363 Job_1502772000001179639993825315204Date.log
--a----         12/4/2026  11:14 AM          78701 Job_1502772000001179640083760716272Date.log
--a----         12/4/2026  11:19 AM          72649 Job_1502772000001179640118268410064Date.log
--a----         12/4/2026  11:22 AM          72379 Job_1502772000001179640137366015528Date.log
--a----         12/4/2026  11:24 AM          78584 Job_1502772000001179640145008611296Date.log
--a----         12/4/2026  11:35 AM          78617 Job_1502772000001179640214100408696Date.log
--a----         12/4/2026  11:38 AM          68780 Job_1502772000001179640228201804004Date.log
--a----         12/4/2026   5:04 PM           1575 Job_1502772000001179642188736316096.log
--a----         12/4/2026   5:38 PM         163951 Job_1502772000001179642391479514832.log
--a----         12/5/2026   8:46 AM         164119 Job_1502772000001179647836596312392.log
--a----         12/5/2026   9:05 AM         167193 Job_1502772000001179647955334313948.log
--a----         12/5/2026   9:09 AM         161909 Job_1502772000001179647976175306480.log
--a----         12/5/2026   9:15 AM         175871 Job_1502772000001179648011457105136.log
--a----         12/5/2026   9:38 AM           2236 Job_1502772000001179648152403515924.log
--a----         12/5/2026   9:41 AM           2233 Job_1502772000001179648169860109656.log
--a----         12/5/2026  10:20 AM           2233 Job_1502772000001179648402350510460.log
--a----         12/5/2026  10:36 AM        4149739 Job_1502772000001179648488137517316.log
--a----         12/5/2026  10:46 AM        4187951 Job_1502772000001179648553188901252.log
--a----        12/15/2026  12:52 PM       78476223 Job_1502772000001179735595786212324Date.log
--a----        12/15/2026   1:31 PM       31321476 Job_1502772000001179735813725500748Date.log
--a----        12/15/2026   2:00 PM       77826899 Job_1502772000001179735981608014424Date.log
--a----        12/15/2026   4:22 PM       97713828 Job_1502772000001179736900157811624Date.log
--a----        12/15/2026   5:30 PM       97705985 Job_1502772000001179737305213110348Date.log
--a----        12/16/2026  12:04 PM        1287944 Job_1502772000001179744063862115180Date.log
--a----        12/16/2026   3:32 PM         679194 Job_1502772000001179745313939604596Date.log
--a----        12/17/2026   9:47 AM       92786044 Job_1502772000001179751769415114592Date.log
--a----        12/17/2026  10:10 AM        3382203 Job_1502772000001179751898735012500Date.log
--a----        12/17/2026  10:57 AM        3181272 Job_1502772000001179752183507810412Date.log
--a----        12/17/2026  11:21 AM        4067405 Job_1502772000001179752374788014628Date.log
--a----        12/17/2026  11:48 AM        3651218 Job_1502772000001179752537603107336Date.log
--a----        12/17/2026  12:47 PM        4543790 Job_1502772000001179752845496809164Date.log
--a----        12/17/2026   1:05 PM        1932626 Job_1502772000001179753026975008348Date.log
--a----        12/17/2026   3:13 PM        1935733 Job_1502772000001179753793643102744Date.log
--a----        12/17/2026   6:04 PM         100233 Job_1502772000001179754860416010972Date.log
--a----        12/17/2026   6:35 PM        3594414 Job_1502772000001179754954332009320Date.log
--a----        12/18/2026   3:33 PM         114622 Job_1502772000001179762593523009812Date.log
--a----        12/18/2026   3:54 PM         114771 Job_1502772000001179762718074715180Date.log
--a----        12/18/2026   6:38 PM        2233094 Job_1502772000001179763656138908652Date.log
--a----        12/19/2026   3:09 PM         229360 Job_1502772000001179771086374511620Date.log
--a----        12/19/2026   5:01 PM         228197 Job_1502772000001179771752921312608Date.log
--a----        12/19/2026   5:14 PM         228434 Job_1502772000001179771833768203796Date.log
--a----        12/19/2026   5:33 PM         228419 Job_1502772000001179771949714212444Date.log
--a----        12/20/2026  11:23 AM         228728 Job_1502772000001179778362962203064Date.log
--a----        12/22/2026   1:19 PM        2698834 Job_1502772000001179796148288408256Date.log
--a----        12/22/2026   1:58 PM        2701954 Job_1502772000001179796388088313788Date.log
--a----        12/22/2026   2:36 PM        2699412 Job_1502772000001179796608265710924Date.log
--a----        12/15/2026  12:26 PM       78473343 Job_BatchParam.log
+PS D:\Shared\xPression> dir "$p\2026-12-18-03-05-35" -Recurse -File | Group Extension | Select Name,Count
+
+Name Count
+---- -----
+.pdf     1
+.ps      1
 
 
-PS L:\xPression\joblogs>
-PS L:\xPression\joblogs> Select-String .\CorrBatchJob_steps.log -Pattern "2026-12-18|12/18/2026" | Select -Last 30
+PS D:\Shared\xPression> dir "\\devpfish02\data\Output\Policy" | Sort LastWriteTime -Descending | Select -First 10 Name,LastWriteTime
 
-CorrBatchJob_steps.log:226:2026-12-18 03:05:32 START Correspondence_Compress.bat step=begin errorlevel=0
-D:\Shared\xPression\Publish\output\correspondence\Print
-CorrBatchJob_steps.log:227:2026-12-18 03:05:32 OK Correspondence_Compress.bat step=Copy Wolverine errorlevel=0
-D:\Shared\xPression\Publish\output\correspondence\Print\Client_Wolverine.ps
-CorrBatchJob_steps.log:228:2026-12-18 03:05:33 OK Correspondence_Compress.bat step=Delete Wolverine source
-errorlevel=0 D:\Shared\xPression\Publish\output\correspondence\Print\Client_Wolverine_*.ps
-CorrBatchJob_steps.log:229:2026-12-18 03:05:33 SKIP Correspondence_Compress.bat step=Copy AAA Life errorlevel=0 no
-Client_AAA_Life_*.ps
-CorrBatchJob_steps.log:230:2026-12-18 03:05:34 OK Correspondence_Compress.bat step=finished errorlevel=0
-CorrBatchJob_steps.log:231:2026-12-18 03:05:35 START Post_Batch.bat step=begin errorlevel=0 env=dev
-type=correspondence name=correspondence stamp=2026-12-18-03-05-35
-CorrBatchJob_steps.log:232:2026-12-18 03:05:36 OK Post_Batch.bat step=vendor robocopy errorlevel=0
-D:\Shared\xPression\Publish\output\correspondence\print\ \\devpfish02\data\Output\correspondence\Vendor Vendor*
-CorrBatchJob_steps.log:233:2026-12-18 03:05:37 OK Post_Batch.bat step=payload robocopy errorlevel=1
-D:\Shared\xPression\Publish\output\correspondence \\devpfish02\data\Output\correspondence\2026-12-18-03-05-35
-CorrBatchJob_steps.log:234:2026-12-18 03:05:37 OK Post_Batch.bat step=COR19047 robocopy errorlevel=0
-D:\Shared\xPression\Publish\output\COR19047 \\devpfish02\data\COR19047
-CorrBatchJob_steps.log:235:2026-12-18 03:05:38 OK Post_Batch.bat step=completion file errorlevel=0
-\\devpfish02\data\Output\correspondence\correspondence_complete.txt
-CorrBatchJob_steps.log:236:2026-12-18 03:05:38 OK Post_Batch.bat step=delete attachments errorlevel=0
-D:\Shared\xPression\Attachments
-CorrBatchJob_steps.log:237:2026-12-18 03:05:39 OK Post_Batch.bat step=delete customer xml errorlevel=0
-D:\Shared\xPression\CustomerData\correspondence.xml
-CorrBatchJob_steps.log:238:2026-12-18 03:05:40 OK Post_Batch.bat step=finished errorlevel=0
+Name                                LastWriteTime
+----                                -------------
+2026-12-22-11-50-17-576304_Print_Me 12/22/2026 11:50:18 AM
+policy_complete.txt                 12/22/2026 11:50:10 AM
+2026-12-22-11-50-06                 12/22/2026 11:47:53 AM
+Vendor                              12/22/2026 11:47:53 AM
+2026-12-22-11-23-31                 12/22/2026 11:05:13 AM
+2026-12-21-10-21-49                 12/21/2026 10:19:40 AM
+2026-12-14-11-30-07-077737_Print_Me 12/14/2026 11:30:28 AM
+2026-12-14-11-29-37                 12/13/2026 5:25:37 PM
+2026-12-12-09-29-31-007790_Print_Me 12/12/2026 9:29:51 AM
+2026-12-12-09-28-47                 12/11/2026 3:07:07 PM
 
 
-PS L:\xPression\joblogs> Get-Content .\CorrBatchJob_steps.log -Tail 30
-2026-12-22 03:03:48 START Correspondence_Compress.bat step=begin errorlevel=0 D:\Shared\xPression\Publish\output\correspondence\Print
-2026-12-22 03:03:49 OK Correspondence_Compress.bat step=Copy Wolverine errorlevel=0 D:\Shared\xPression\Publish\output\correspondence\Print\Client_Wolverine.ps
-2026-12-22 03:03:49 OK Correspondence_Compress.bat step=Delete Wolverine source errorlevel=0 D:\Shared\xPression\Publish\output\correspondence\Print\Client_Wolverine_*.ps
-2026-12-22 03:03:50 OK Correspondence_Compress.bat step=Copy AAA Life errorlevel=0 D:\Shared\xPression\Publish\output\correspondence\Print\Client_AAA_Life.ps
-2026-12-22 03:03:50 OK Correspondence_Compress.bat step=Delete AAA Life source errorlevel=0 D:\Shared\xPression\Publish\output\correspondence\Print\Client_AAA_Life_*.ps
-2026-12-22 03:03:51 OK Correspondence_Compress.bat step=finished errorlevel=0
-2026-12-22 03:03:52 START Post_Batch.bat step=begin errorlevel=0 env=dev type=correspondence name=correspondence stamp=2026-12-22-03-03-51
-2026-12-22 03:03:53 OK Post_Batch.bat step=vendor robocopy errorlevel=0 D:\Shared\xPression\Publish\output\correspondence\print\ \\devpfish02\data\Output\correspondence\Vendor Vendor*
-2026-12-22 03:03:54 OK Post_Batch.bat step=payload robocopy errorlevel=1 D:\Shared\xPression\Publish\output\correspondence \\devpfish02\data\Output\correspondence\2026-12-22-03-03-51
-2026-12-22 03:03:54 OK Post_Batch.bat step=COR19047 robocopy errorlevel=0 D:\Shared\xPression\Publish\output\COR19047 \\devpfish02\data\COR19047
-2026-12-22 03:03:55 OK Post_Batch.bat step=completion file errorlevel=0 \\devpfish02\data\Output\correspondence\correspondence_complete.txt
-2026-12-22 03:03:55 OK Post_Batch.bat step=delete attachments errorlevel=0 D:\Shared\xPression\Attachments
-2026-12-22 03:03:56 OK Post_Batch.bat step=delete customer xml errorlevel=0 D:\Shared\xPression\CustomerData\correspondence.xml
-2026-12-22 03:03:57 OK Post_Batch.bat step=finished errorlevel=0
-2026-12-22 11:23:31 START Post_Batch.bat step=begin errorlevel=0 env=dev type=policy name=policy stamp=2026-12-22-11-23-31
-2026-12-22 11:23:32 OK Post_Batch.bat step=vendor robocopy errorlevel=2 D:\Shared\xPression\Publish\output\policy\print\ \\devpfish02\data\Output\policy\Vendor Vendor*
-2026-12-22 11:23:38 OK Post_Batch.bat step=payload robocopy errorlevel=1 D:\Shared\xPression\Publish\output\policy \\devpfish02\data\Output\policy\2026-12-22-11-23-31
-2026-12-22 11:23:39 OK Post_Batch.bat step=COR19047 robocopy errorlevel=0 D:\Shared\xPression\Publish\output\COR19047 \\devpfish02\data\COR19047
-2026-12-22 11:23:40 OK Post_Batch.bat step=completion file errorlevel=0 \\devpfish02\data\Output\policy\policy_complete.txt
-2026-12-22 11:23:40 OK Post_Batch.bat step=delete attachments errorlevel=0 D:\Shared\xPression\Attachments
-2026-12-22 11:23:41 OK Post_Batch.bat step=delete customer xml errorlevel=0 D:\Shared\xPression\CustomerData\policy.xml
-2026-12-22 11:23:42 OK Post_Batch.bat step=finished errorlevel=0
-2026-12-22 11:50:07 START Post_Batch.bat step=begin errorlevel=0 env=dev type=policy name=policy stamp=2026-12-22-11-50-06
-2026-12-22 11:50:08 OK Post_Batch.bat step=vendor robocopy errorlevel=2 D:\Shared\xPression\Publish\output\policy\print\ \\devpfish02\data\Output\policy\Vendor Vendor*
-2026-12-22 11:50:09 OK Post_Batch.bat step=payload robocopy errorlevel=1 D:\Shared\xPression\Publish\output\policy \\devpfish02\data\Output\policy\2026-12-22-11-50-06
-2026-12-22 11:50:10 OK Post_Batch.bat step=COR19047 robocopy errorlevel=0 D:\Shared\xPression\Publish\output\COR19047 \\devpfish02\data\COR19047
-2026-12-22 11:50:10 OK Post_Batch.bat step=completion file errorlevel=0 \\devpfish02\data\Output\policy\policy_complete.txt
-2026-12-22 11:50:11 OK Post_Batch.bat step=delete attachments errorlevel=0 D:\Shared\xPression\Attachments
-2026-12-22 11:50:11 OK Post_Batch.bat step=delete customer xml errorlevel=0 D:\Shared\xPression\CustomerData\policy.xml
-2026-12-22 11:50:12 OK Post_Batch.bat step=finished errorlevel=0
-PS L:\xPression\joblogs> Get-Content .\CorrBatchJob_steps.log -Pattern "\bFAIL\b" | Select -Last 20
-Get-Content : A parameter cannot be found that matches parameter name 'Pattern'.
-At line:1 char:38
-+ Get-Content .\CorrBatchJob_steps.log -Pattern "\bFAIL\b" | Select -La ...
-+                                      ~~~~~~~~
-    + CategoryInfo          : InvalidArgument: (:) [Get-Content], ParameterBindingException
-    + FullyQualifiedErrorId : NamedParameterNotFound,Microsoft.PowerShell.Commands.GetContentCommand
-
-PS L:\xPression\joblogs> Select-String .\CorrBatchJob_steps.log -Pattern "\bFAIL\b" | Select -Last 20
-
-CorrBatchJob_steps.log:2:unknown-time FAIL Post_Batch.bat step=vendor robocopy errorlevel=16
-D:\Shared\xPression\Publish\output\policy\print\ \\devpfish02\data\Output\policy\Vendor Vendor*
-CorrBatchJob_steps.log:10:unknown-time FAIL Post_Batch.bat step=vendor robocopy errorlevel=16
-D:\Shared\xPression\Publish\output\policy\print\ \\devpfish02\data\Output\policy\Vendor Vendor*
-CorrBatchJob_steps.log:18:unknown-time FAIL Post_Batch.bat step=vendor robocopy errorlevel=16
-D:\Shared\xPression\Publish\output\policy\print\ \\devpfish02\data\Output\policy\Vendor Vendor*
-CorrBatchJob_steps.log:78:2026-12-09 11:02:09 FAIL Post_Batch.bat step=vendor robocopy errorlevel=16
-D:\Shared\xPression\Publish\output\policy\print\ \\devpfish02\data\Output\policy\Vendor Vendor*
-CorrBatchJob_steps.log:79:2026-12-09 11:02:10 FAIL Post_Batch.bat step=payload robocopy errorlevel=16
-D:\Shared\xPression\Publish\output\policy \\devpfish02\data\Output\policy\2026-12-09-11-02-08
-CorrBatchJob_steps.log:94:2026-12-09 13:08:46 FAIL Post_Batch.bat step=vendor robocopy errorlevel=16
-D:\Shared\xPression\Publish\output\policy\print\ \\devpfish02\data\Output\policy\Vendor Vendor*
-CorrBatchJob_steps.log:95:2026-12-09 13:08:47 FAIL Post_Batch.bat step=payload robocopy errorlevel=16
-D:\Shared\xPression\Publish\output\policy \\devpfish02\data\Output\policy\2026-12-09-13-08-44
-CorrBatchJob_steps.log:102:2026-12-09 13:18:45 FAIL Post_Batch.bat step=vendor robocopy errorlevel=16
-D:\Shared\xPression\Publish\output\policy\print\ \\devpfish02\data\Output\policy\Vendor Vendor*
-CorrBatchJob_steps.log:103:2026-12-09 13:18:45 FAIL Post_Batch.bat step=payload robocopy errorlevel=16
-D:\Shared\xPression\Publish\output\policy \\devpfish02\data\Output\policy\2026-12-09-13-18-44
-CorrBatchJob_steps.log:110:2026-12-09 16:40:25 FAIL Post_Batch.bat step=vendor robocopy errorlevel=16
-D:\Shared\xPression\Publish\output\policy\print\ \\devpfish02\data\Output\policy\Vendor Vendor*
-CorrBatchJob_steps.log:111:2026-12-09 16:40:25 FAIL Post_Batch.bat step=payload robocopy errorlevel=16
-D:\Shared\xPression\Publish\output\policy \\devpfish02\data\Output\policy\2026-12-09-16-40-24
-
-
-PS L:\xPression\joblogs>
-PS L:\xPression\joblogs> dir "\\devpfish02\data\Output\Correspondence" | Sort LastWriteTime -Descending | Select -First 10 Name, LastWriteTime
-
-Name                LastWriteTime
-----                -------------
-Vendor              12/22/2026 3:03:50 AM
-2026-12-22-03-03-51 12/22/2026 3:03:46 AM
-2026-12-21-03-05-36 12/21/2026 3:05:31 AM
-2026-12-19-03-02-11 12/19/2026 3:02:06 AM
-2026-12-18-03-05-35 12/18/2026 3:05:29 AM
-2026-12-17-03-03-58 12/16/2026 2:51:58 PM
-2026-12-16-03-05-34 12/16/2026 3:05:28 AM
-2026-12-15-03-04-28 12/15/2026 3:04:20 AM
-2026-12-14-03-04-46 12/14/2026 3:04:41 AM
-2026-12-12-09-24-06 12/12/2026 9:23:49 AM
-
-
-PS L:\xPression\joblogs>
+PS D:\Shared\xPression>
