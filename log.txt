@@ -1,68 +1,280 @@
-PS L:\xPression\Liberty\xPression\logs> cd D:\Shared\xPression
-PS D:\Shared\xPression> Get-Item Job_1502772000094179758110524305180.log
+PS D:\Shared\xPression> Select-String $f -Pattern "Unable to find publish status" -Context 8,5
+
+  Job_1502772000094179758110524305180.log:3556:PartitionProcessor spends 0 milliseconds.
+  Job_1502772000094179758110524305180.log:3557:StampProcessor spends 0 milliseconds.
+  Job_1502772000094179758110524305180.log:3558:CropMarksProcessor spends 0 milliseconds.
+  Job_1502772000094179758110524305180.log:3559:PDFEmitterProcessor spends 0 milliseconds.
+  Job_1502772000094179758110524305180.log:3560:
+  Job_1502772000094179758110524305180.log:3561:2026-12-18 03:05:31.751 [pool-3-thread-3] 25629 INFO   -
+IDocQueueStreamingWorker: Finishing took 2037 milliseconds.
+  Job_1502772000094179758110524305180.log:3562:2026-12-18 03:05:31.752 [pool-3-thread-3] 25630 INFO   -
+BATRUNWORKER_RELEASE_RESOURCE: Release resources held by WorkerThread : pool-3-thread-3.
+  Job_1502772000094179758110524305180.log:3563:2026-12-18 03:05:31.752 [pool-3-thread-3] 25630 INFO   -
+BATRUNWORKER_STOP: WorkerThread : pool-3-thread-3 stopped.
+> Job_1502772000094179758110524305180.log:3564:2026-12-18 03:05:31.752 [main] 25630 WARN   - Unable to find publish
+status for a queued document. Ensure all queued documents for this job are available before the execution.
+  Job_1502772000094179758110524305180.log:3565:2026-12-18 03:05:31.753 [main] 25631 DEBUG  - IDocQueue : Close the
+queue.
+> Job_1502772000094179758110524305180.log:3566:2026-12-18 03:05:31.753 [main] 25631 WARN   - Unable to find publish
+status for a queued document. Ensure all queued documents for this job are available before the execution.
+  Job_1502772000094179758110524305180.log:3567:2026-12-18 03:05:31.753 [main] 25631 DEBUG  - IDocQueue : Close the
+queue.
+> Job_1502772000094179758110524305180.log:3568:2026-12-18 03:05:31.753 [main] 25631 WARN   - Unable to find publish
+status for a queued document. Ensure all queued documents for this job are available before the execution.
+  Job_1502772000094179758110524305180.log:3569:2026-12-18 03:05:31.753 [main] 25631 DEBUG  -
+xPressionPublishJobElement : postProcessUseJobPQADs end.
+  Job_1502772000094179758110524305180.log:3570:2026-12-18 03:05:31.753 [main] 25631 DEBUG  - xPressionJobElement :
+Close IDocQueue.
+  Job_1502772000094179758110524305180.log:3571:2026-12-18 03:05:31.753 [main] 25631 DEBUG  - IDocQueue : Close the
+queue.
+  Job_1502772000094179758110524305180.log:3572:2026-12-18 03:05:31.757 [main] 25635 DEBUG  - xPressionJobElement : End
+executing xPressionJobElement
+  Job_1502772000094179758110524305180.log:3573:2026-12-18 03:05:31.757 [main] 25635 DEBUG  - JobElement : End execute
 
 
-    Directory: D:\Shared\xPression
+PS D:\Shared\xPression> Select-String $f -Pattern "exit code|exit status|error level|return code|BATRUNEXIT"
+
+Job_1502772000094179758110524305180.log:3595:2026-12-18 03:05:41.270 [main] 35148 INFO   - BATRUNEXIT_W_ERRLEVEL:
+Exiting BatchRunner2 with error level of 2
+
+
+PS D:\Shared\xPression> cd D:\Shared\xPression\Publish\Output
+PS D:\Shared\xPression\Publish\Output> Get-Item Post_correspondence.log,Cache_Off.log
+
+
+    Directory: D:\Shared\xPression\Publish\Output
 
 
 Mode                 LastWriteTime         Length Name
 ----                 -------------         ------ ----
--a----        12/18/2026   3:05 AM         732042 Job_1502772000094179758110524305180.log
+-a----        12/22/2026   3:03 AM          91230 Post_correspondence.log
+-a----        12/22/2026   3:03 AM            411 Cache_Off.log
 
 
-PS D:\Shared\xPression> $f = "Job_1502772000094179758110524305180.log"
-PS D:\Shared\xPression> Select-String $f -Pattern "\b(ERROR|FATAL)\s+-" | Select -Last 20
+PS D:\Shared\xPression\Publish\Output> Select-String .\Post_correspondence.log -Pattern "20262-12-18|12/18/2026" | Select -Last 20
+PS D:\Shared\xPression\Publish\Output> Get-Content .\Post_Batch.bat
+@ECHO OFF
+setlocal EnableExtensions EnableDelayedExpansion
+REM **************************************************************
+REM Move the produced output from xPression to the PFISH server
+REM PFISH has Vormetric on it so that is where we need to store the data
+REM Created 2.20.2017 By Oscar Coronado
+REM DEV fix: the completion-file line no longer runs a command named file.
+REM DEV fix: timestamp uses WMIC when it is installed, otherwise PowerShell.
+REM          Server 2025 does not include WMIC. An empty timestamp stops
+REM          the script before robocopy /move.
+REM Each step is appended to L:\xPression\joblogs\CorrBatchJob_steps.log
+REM A robocopy code of 8 or higher is also written to stderr for xPression.log.
+REM %1 = the env either DEV, TST, or PRD
+REM %2 = Policy,Correspondence, ASP or PPB
+REM %3 = Policy,Correspondence, or ASP
+REM Error codes for ROBOCOPY from https://ss64.com/nt/robocopy-exit.html
+REM                EQU : Equal
+REM                NEQ : Not equal
+REM                LSS : Less than <
+REM                LEQ : Less than or Equal <=
+REM                GTR : Greater than >
+REM                GEQ : Greater than or equal >=
+REM
+REM Deployment path: D:\Shared\xPression\Publish\Output\Post_Batch.bat
+REM **************************************************************
+REM Drive "X" is mapped to the PFISH server on the xPression server but.....
+REM xPression itself can't see so we need to use a UNC
+set "STEPLOG=%~dp0Write-StepLog.bat"
+set "datetime="
+set "DTS="
+where wmic >nul 2>&1
+if not errorlevel 1 (
+  FOR /f %%a IN ('WMIC OS GET Localdatetime ^| FIND "."') DO SET DTS=%%a
+)
+if defined DTS SET datetime=%DTS:~0,4%-%DTS:~4,2%-%DTS:~6,2%-%DTS:~8,2%-%DTS:~10,2%-%DTS:~12,2%
+if not defined datetime (
+  for /f %%a in ('powershell -NoProfile -Command "Get-Date -Format yyyy-MM-dd-HH-mm-ss"') do set "datetime=%%a"
+)
+if not defined datetime (
+  if exist "%STEPLOG%" call "%STEPLOG%" FAIL "%~nx0" "timestamp" "13" "WMIC and PowerShell both failed. No files were moved."
+  echo ERROR: Could not build a timestamp. No files were moved.
+  exit /b 13
+)
+if exist "%STEPLOG%" call "%STEPLOG%" START "%~nx0" "begin" "0" "env=%1 type=%2 name=%3 stamp=%datetime%"
+REM root variables
+set pfishroot=\\%1pfish02\data\
+set xprroot=D:\Shared\xPression\
 
-Job_1502772000094179758110524305180.log:1562:2026-12-18 03:05:23.792 [StandardInstantiationWorker_1] 17670 ERROR  -
-[UNIQUE_ID=5099110491POLN01081897]Error encountered while formatting variable [CORRESPONDENCE.AMOUNT_8] - value
-incompatible with format [value=8,726.45].  The variable will not be formatted
-Job_1502772000094179758110524305180.log:2159:2026-12-18 03:05:26.895 [StandardInstantiationWorker_1] 20773 ERROR  -
-[UNIQUE_ID=5002108934POLN01081898]Error encountered while formatting variable [CORRESPONDENCE.AMOUNT_8] - value
-incompatible with format [value=8,041.89].  The variable will not be formatted
-Job_1502772000094179758110524305180.log:2668:2026-12-18 03:05:28.493 [StandardInstantiationWorker_1] 22371 ERROR  -
-[UNIQUE_ID=5097021237POLN01081896]Error encountered while formatting variable [CORRESPONDENCE.AMOUNT_8] - value
-incompatible with format [value=1,484.61].  The variable will not be formatted
+REM PFISH variables
+set targetpath=%pfishroot%Output\%2
+set vendorpath=%targetpath%\Vendor
+set signalpath=%pfishroot%Output
+set target19047=%pfishroot%COR19047
+REM xPression variables
+set source=%xprroot%Publish\output\%2
+set attachmentpath=%xprroot%Attachments
+set customerdatapath=%xprroot%CustomerData
+set source19047=%xprroot%Publish\output\COR19047
+set batchserver=\\%1xpression01\shared\xPression\Publish\output
+set interactiveserver=\\%1xpression02\shared\xPression\Publish\output
 
 
-PS D:\Shared\xPression> Select-String $f -Pattern "BATRUNSCREEN_ECHO|total records|documents generated|records processed" | Select -Last 20
-PS D:\Shared\xPression> get_Content $f -Tail 30
-get_Content : The term 'get_Content' is not recognized as the name of a cmdlet, function, script file, or operable
-program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
-At line:1 char:1
-+ get_Content $f -Tail 30
-+ ~~~~~~~~~~~
-    + CategoryInfo          : ObjectNotFound: (get_Content:String) [], CommandNotFoundException
-    + FullyQualifiedErrorId : CommandNotFoundException
+ECHO Starting post batch run movement for: %datetime%
+REM the vendor file if it exists goes to its own folder as well as the print folder
+SET copycommand=%source%\print\ %vendorpath% Vendor*
+robocopy /np /ns /xx %copycommand%
+set "RC=%ERRORLEVEL%"
+echo ROBOCOPY return code after vendor processing: %RC%
+set or_variable=0
+IF %RC% equ 8 set or_variable=1
+IF %RC% equ 16 set or_variable=1
+IF %or_variable% equ 1 @echo Error: %RC% copying vendor data
+if exist "%STEPLOG%" (
+  if %RC% GEQ 8 (
+    call "%STEPLOG%" FAIL "%~nx0" "vendor robocopy" "%RC%" "%copycommand%"
+  ) else (
+    call "%STEPLOG%" OK "%~nx0" "vendor robocopy" "%RC%" "%copycommand%"
+  )
+)
 
-PS D:\Shared\xPression> Get-Content $f -Tail 30
-2026-12-18 03:05:31.753 [main] 25631 DEBUG  - IDocQueue : Close the queue.
-2026-12-18 03:05:31.753 [main] 25631 WARN   - Unable to find publish status for a queued document. Ensure all queued documents for this job are available before the execution.
-2026-12-18 03:05:31.753 [main] 25631 DEBUG  - xPressionPublishJobElement : postProcessUseJobPQADs end.
-2026-12-18 03:05:31.753 [main] 25631 DEBUG  - xPressionJobElement : Close IDocQueue.
-2026-12-18 03:05:31.753 [main] 25631 DEBUG  - IDocQueue : Close the queue.
-2026-12-18 03:05:31.757 [main] 25635 DEBUG  - xPressionJobElement : End executing xPressionJobElement
-2026-12-18 03:05:31.757 [main] 25635 DEBUG  - JobElement : End execute
-2026-12-18 03:05:31.757 [main] 25635 INFO   - Running script: D:\Shared\xPression\Publish\Output\Correspondence_Compress.bat
-2026-12-18 03:05:31.837 [Thread-9] 25715 DEBUG  - readyToTerminate:0,0
-2026-12-18 03:05:32.358 [Thread-31] 26236 INFO   - D:\Shared\xPression\Publish\output\correspondence\Print\Client_Wolverine_OTHER_Single Letter-NO BRE_5002108934POLN01081898_1.ps
-2026-12-18 03:05:32.362 [Thread-31] 26240 INFO   - D:\Shared\xPression\Publish\output\correspondence\Print\Client_Wolverine_OTHER_Single Letter-NO BRE_5097021237POLN01081896_2.ps
-2026-12-18 03:05:32.364 [Thread-31] 26242 INFO   - D:\Shared\xPression\Publish\output\correspondence\Print\Client_Wolverine_OTHER_Single Letter-NO BRE_5099110491POLN01081897_3.ps
-2026-12-18 03:05:32.368 [Thread-31] 26246 INFO   -         1 file(s) copied.
-2026-12-18 03:05:33.439 [Thread-31] 27317 INFO   - INFO: No Client_AAA_Life PostScript files to compress.
-2026-12-18 03:05:34.521 [main] 28399 INFO   - Running script: D:\Shared\xPression\Publish\Output\Post_Batch.bat dev correspondence correspondence >>D:\Shared\xPression\Publish\Output\Post_correspondence.log
-2026-12-18 03:05:36.876 [Thread-9] 30754 DEBUG  - readyToTerminate:0,0
-2026-12-18 03:05:40.201 [main] 34079 INFO   - Running script: D:\Shared\xPression\Publish\Output\Toggle_Cache.bat OFF >>D:\Shared\xPression\Publish\Output\Cache_Off.log
-2026-12-18 03:05:41.151 [main] 35029 DEBUG  -
+if %1 equ dev (
+goto :Not_DEV
+)
 
-CRTimestampHandler: check if import conflict exists.
-isConflictWithImport = false
-initCRTimestamp = 2017-03-07 10:02:12.592
-readyForPublishCRTimestamp = 2017-03-07 10:02:12.592
+REM copy any outstanding 19047 text files from the interactive to the batch server
+SET copycommand=%interactiveserver%\COR19047 %batchserver%\COR19047
+echo %copycommand%
+robocopy /mov /np /ns %copycommand%
+set "RC=%ERRORLEVEL%"
+echo ROBOCOPY return code after copying from interactive to batch processing: %RC%
+set or_variable=0
+IF %RC% equ 8 set or_variable=1
+IF %RC% equ 16 set or_variable=1
+IF %or_variable% equ 1 @echo Error
+if exist "%STEPLOG%" (
+  if %RC% GEQ 8 (
+    call "%STEPLOG%" FAIL "%~nx0" "interactive COR19047 robocopy" "%RC%" "%copycommand%"
+  ) else (
+    call "%STEPLOG%" OK "%~nx0" "interactive COR19047 robocopy" "%RC%" "%copycommand%"
+  )
+)
 
-2026-12-18 03:05:41.151 [main] 35029 INFO   - Shutdown job detector, current job is complete.
-2026-12-18 03:05:41.151 [Thread-9] 35029 INFO   - Job detect thread [Thread-9] ended.
-2026-12-18 03:05:41.267 [main] 35145 DEBUG  - postBatchCompletedEvent: event posted successfully
-2026-12-18 03:05:41.269 [main] 35147 INFO   - BATRUNJOB_IS_COMPLETE: Job has completed.
-2026-12-18 03:05:41.270 [main] 35148 INFO   - BATRUNEXIT_W_ERRLEVEL: Exiting BatchRunner2 with error level of 2
-2026-12-18 03:05:41.270 [main] 35148 INFO   - Job takes 27559 ms.
-PS D:\Shared\xPression>
+REM copy any outstanding emails for sending to agents
+SET copycommand=%interactiveserver%\Correspondence\email %batchserver%\Correspondence\email
+echo %copycommand%
+robocopy /mov /np /ns %copycommand%
+set "RC=%ERRORLEVEL%"
+echo ROBOCOPY return code after copying from interactive to batch processing: %RC%
+set or_variable=0
+IF %RC% equ 8 set or_variable=1
+IF %RC% equ 16 set or_variable=1
+IF %or_variable% equ 1 @echo Error
+if exist "%STEPLOG%" (
+  if %RC% GEQ 8 (
+    call "%STEPLOG%" FAIL "%~nx0" "interactive email robocopy" "%RC%" "%copycommand%"
+  ) else (
+    call "%STEPLOG%" OK "%~nx0" "interactive email robocopy" "%RC%" "%copycommand%"
+  )
+)
+
+:Not_DEV
+
+REM move the payload over to the pfish server
+SET copycommand=%source% %targetpath%\%datetime%
+robocopy /move /e /np /ns %copycommand%
+set "RC=%ERRORLEVEL%"
+echo ROBOCOPY return code after payload processing: %RC%
+set or_variable=0
+IF %RC% equ 8 set or_variable=1
+IF %RC% equ 16 set or_variable=1
+IF %or_variable% equ 1 @echo Error: %RC% copying batch payload
+if exist "%STEPLOG%" (
+  if %RC% GEQ 8 (
+    call "%STEPLOG%" FAIL "%~nx0" "payload robocopy" "%RC%" "%copycommand%"
+  ) else (
+    call "%STEPLOG%" OK "%~nx0" "payload robocopy" "%RC%" "%copycommand%"
+  )
+)
+
+
+REM move the completed 19047 requests to the PFISH server so L+ can make the requests
+SET copycommand=%source19047% %target19047%
+echo Processing 19047 files
+robocopy /mov /e /np /ns %copycommand%
+set "RC=%ERRORLEVEL%"
+echo ROBOCOPY return code after 19047 processing: %RC%
+set or_variable=0
+IF %RC% equ 8 set or_variable=1
+IF %RC% equ 16 set or_variable=1
+IF %or_variable% equ 1 @echo Error: %RC% copying 19047 payload
+if exist "%STEPLOG%" (
+  if %RC% GEQ 8 (
+    call "%STEPLOG%" FAIL "%~nx0" "COR19047 robocopy" "%RC%" "%copycommand%"
+  ) else (
+    call "%STEPLOG%" OK "%~nx0" "COR19047 robocopy" "%RC%" "%copycommand%"
+  )
+)
+
+
+
+REM write the completion file
+@echo %datetime% > %signalpath%\%2\%2_complete.txt
+set "RC=%ERRORLEVEL%"
+echo completion file error level
+echo %RC%
+IF %RC% gtr 1 @echo Error: %RC% writing signal file
+if exist "%STEPLOG%" (
+  if %RC% GEQ 1 (
+    call "%STEPLOG%" FAIL "%~nx0" "completion file" "%RC%" "%signalpath%\%2\%2_complete.txt"
+  ) else (
+    call "%STEPLOG%" OK "%~nx0" "completion file" "%RC%" "%signalpath%\%2\%2_complete.txt"
+  )
+)
+
+REM Delete the attachments and xml here. A missing file is logged as SKIP.
+REM A locked file is logged as FAIL and does not stop the script.
+
+if exist "%attachmentpath%\*.*" (
+  DEL /Q "%attachmentpath%\*.*" 2>nul
+  set "RC=!ERRORLEVEL!"
+) else (
+  set "RC=0"
+  if exist "%STEPLOG%" call "%STEPLOG%" SKIP "%~nx0" "delete attachments" "0" "no files in %attachmentpath%"
+  set "RC=SKIPPED"
+)
+if /I not "%RC%"=="SKIPPED" (
+  if exist "%STEPLOG%" (
+    if %RC% GEQ 1 (
+      call "%STEPLOG%" FAIL "%~nx0" "delete attachments" "%RC%" "%attachmentpath%"
+    ) else (
+      call "%STEPLOG%" OK "%~nx0" "delete attachments" "%RC%" "%attachmentpath%"
+    )
+  )
+)
+
+if exist "%customerdatapath%\%3.xml" (
+  DEL /Q "%customerdatapath%\%3.xml" 2>nul
+  set "RC=!ERRORLEVEL!"
+) else (
+  set "RC=0"
+  if exist "%STEPLOG%" call "%STEPLOG%" SKIP "%~nx0" "delete customer xml" "0" "file not present"
+  set "RC=SKIPPED"
+)
+if /I not "%RC%"=="SKIPPED" (
+  if exist "%STEPLOG%" (
+    if %RC% GEQ 1 (
+      call "%STEPLOG%" FAIL "%~nx0" "delete customer xml" "%RC%" "%customerdatapath%\%3.xml"
+    ) else (
+      call "%STEPLOG%" OK "%~nx0" "delete customer xml" "%RC%" "%customerdatapath%\%3.xml"
+    )
+  )
+)
+
+if exist "%STEPLOG%" call "%STEPLOG%" OK "%~nx0" "finished" "0" ""
+
+REM Don't care if the deletes fail, no need to abend the job so not checking errorlevel intentionally
+
+
+
+REM ERRORHANDLER We could do stuff here. For example we could write an error file that the XPR909R program looks for
+REM or what could we do here? For now lets leave it blank and come back to it remembering that ideally it would be
+REM great if xPression wrote the MRII files directly to CEBIT and the EMAIL files directly to the L+ share.
+REM with the caveat that the CEBIT output files don't have DOB, SSN, or APPID in them I can also
+REM make xPression write the payload directly to PFISH and this eliminates this script.
+PS D:\Shared\xPression\Publish\Output>
