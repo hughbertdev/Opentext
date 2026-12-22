@@ -1,280 +1,193 @@
-PS D:\Shared\xPression> Select-String $f -Pattern "Unable to find publish status" -Context 8,5
-
-  Job_1502772000094179758110524305180.log:3556:PartitionProcessor spends 0 milliseconds.
-  Job_1502772000094179758110524305180.log:3557:StampProcessor spends 0 milliseconds.
-  Job_1502772000094179758110524305180.log:3558:CropMarksProcessor spends 0 milliseconds.
-  Job_1502772000094179758110524305180.log:3559:PDFEmitterProcessor spends 0 milliseconds.
-  Job_1502772000094179758110524305180.log:3560:
-  Job_1502772000094179758110524305180.log:3561:2026-12-18 03:05:31.751 [pool-3-thread-3] 25629 INFO   -
-IDocQueueStreamingWorker: Finishing took 2037 milliseconds.
-  Job_1502772000094179758110524305180.log:3562:2026-12-18 03:05:31.752 [pool-3-thread-3] 25630 INFO   -
-BATRUNWORKER_RELEASE_RESOURCE: Release resources held by WorkerThread : pool-3-thread-3.
-  Job_1502772000094179758110524305180.log:3563:2026-12-18 03:05:31.752 [pool-3-thread-3] 25630 INFO   -
-BATRUNWORKER_STOP: WorkerThread : pool-3-thread-3 stopped.
-> Job_1502772000094179758110524305180.log:3564:2026-12-18 03:05:31.752 [main] 25630 WARN   - Unable to find publish
-status for a queued document. Ensure all queued documents for this job are available before the execution.
-  Job_1502772000094179758110524305180.log:3565:2026-12-18 03:05:31.753 [main] 25631 DEBUG  - IDocQueue : Close the
-queue.
-> Job_1502772000094179758110524305180.log:3566:2026-12-18 03:05:31.753 [main] 25631 WARN   - Unable to find publish
-status for a queued document. Ensure all queued documents for this job are available before the execution.
-  Job_1502772000094179758110524305180.log:3567:2026-12-18 03:05:31.753 [main] 25631 DEBUG  - IDocQueue : Close the
-queue.
-> Job_1502772000094179758110524305180.log:3568:2026-12-18 03:05:31.753 [main] 25631 WARN   - Unable to find publish
-status for a queued document. Ensure all queued documents for this job are available before the execution.
-  Job_1502772000094179758110524305180.log:3569:2026-12-18 03:05:31.753 [main] 25631 DEBUG  -
-xPressionPublishJobElement : postProcessUseJobPQADs end.
-  Job_1502772000094179758110524305180.log:3570:2026-12-18 03:05:31.753 [main] 25631 DEBUG  - xPressionJobElement :
-Close IDocQueue.
-  Job_1502772000094179758110524305180.log:3571:2026-12-18 03:05:31.753 [main] 25631 DEBUG  - IDocQueue : Close the
-queue.
-  Job_1502772000094179758110524305180.log:3572:2026-12-18 03:05:31.757 [main] 25635 DEBUG  - xPressionJobElement : End
-executing xPressionJobElement
-  Job_1502772000094179758110524305180.log:3573:2026-12-18 03:05:31.757 [main] 25635 DEBUG  - JobElement : End execute
+PS D:\Shared\xPression\Publish\Output> cd L:\xPression\joblogs\
+PS L:\xPression\joblogs> dir
 
 
-PS D:\Shared\xPression> Select-String $f -Pattern "exit code|exit status|error level|return code|BATRUNEXIT"
-
-Job_1502772000094179758110524305180.log:3595:2026-12-18 03:05:41.270 [main] 35148 INFO   - BATRUNEXIT_W_ERRLEVEL:
-Exiting BatchRunner2 with error level of 2
-
-
-PS D:\Shared\xPression> cd D:\Shared\xPression\Publish\Output
-PS D:\Shared\xPression\Publish\Output> Get-Item Post_correspondence.log,Cache_Off.log
-
-
-    Directory: D:\Shared\xPression\Publish\Output
+    Directory: L:\xPression\joblogs
 
 
 Mode                 LastWriteTime         Length Name
 ----                 -------------         ------ ----
--a----        12/22/2026   3:03 AM          91230 Post_correspondence.log
--a----        12/22/2026   3:03 AM            411 Cache_Off.log
+-a----        12/22/2026  11:50 AM          40041 CorrBatchJob_steps.log
+-a----        11/25/2026  12:28 PM        3471283 Job_1502772000001179562763489011100Date.log
+-a----         12/2/2026   8:29 AM          66078 Job_1502772000001179621814676511052Date.log
+-a----         12/2/2026   8:30 AM          65827 Job_1502772000001179621822713310932Date.log
+-a----         12/2/2026   9:37 AM          72767 Job_1502772000001179622226458809544Date.log
+-a----         12/2/2026   9:47 AM          72288 Job_1502772000001179622284403106104Date.log
+-a----         12/2/2026  11:26 AM          87759 Job_1502772000001179622880033207108Date.log
+-a----         12/2/2026  11:42 AM          83284 Job_1502772000001179622972845506108Date.log
+-a----         12/2/2026   1:11 PM        3457924 Job_1502772000001179623503712111776Date.log
+-a----         12/2/2026   1:19 PM        3457124 Job_1502772000001179623553961002208Date.log
+-a----         12/2/2026   1:52 PM         669961 Job_1502772000001179623755461109132Date.log
+-a----         12/2/2026   2:26 PM         720014 Job_1502772000001179623959776908908Date.log
+-a----         12/2/2026   2:32 PM         736955 Job_1502772000001179623996562101796Date.log
+-a----         12/2/2026   2:40 PM         712775 Job_1502772000001179624040549710292Date.log
+-a----         12/2/2026   2:57 PM         791398 Job_1502772000001179624142646014012Date.log
+-a----         12/3/2026  12:13 PM          68978 Job_1502772000001179631797721112980Date.log
+-a----         12/4/2026  10:41 AM          67832 Job_1502772000001179639888849210696Date.log
+-a----         12/4/2026  10:44 AM          69001 Job_1502772000001179639907047013192Date.log
+-a----         12/4/2026  10:48 AM          65065 Job_1502772000001179639929135313996Date.log
+-a----         12/4/2026  10:51 AM          69087 Job_1502772000001179639946177611548Date.log
+-a----         12/4/2026  10:52 AM          70040 Job_1502772000001179639956137416832Date.log
+-a----         12/4/2026  10:54 AM          70000 Job_1502772000001179639966123310484Date.log
+-a----         12/4/2026  10:57 AM          78405 Job_1502772000001179639981749906808Date.log
+-a----         12/4/2026  10:59 AM          78363 Job_1502772000001179639993825315204Date.log
+-a----         12/4/2026  11:14 AM          78701 Job_1502772000001179640083760716272Date.log
+-a----         12/4/2026  11:19 AM          72649 Job_1502772000001179640118268410064Date.log
+-a----         12/4/2026  11:22 AM          72379 Job_1502772000001179640137366015528Date.log
+-a----         12/4/2026  11:24 AM          78584 Job_1502772000001179640145008611296Date.log
+-a----         12/4/2026  11:35 AM          78617 Job_1502772000001179640214100408696Date.log
+-a----         12/4/2026  11:38 AM          68780 Job_1502772000001179640228201804004Date.log
+-a----         12/4/2026   5:04 PM           1575 Job_1502772000001179642188736316096.log
+-a----         12/4/2026   5:38 PM         163951 Job_1502772000001179642391479514832.log
+-a----         12/5/2026   8:46 AM         164119 Job_1502772000001179647836596312392.log
+-a----         12/5/2026   9:05 AM         167193 Job_1502772000001179647955334313948.log
+-a----         12/5/2026   9:09 AM         161909 Job_1502772000001179647976175306480.log
+-a----         12/5/2026   9:15 AM         175871 Job_1502772000001179648011457105136.log
+-a----         12/5/2026   9:38 AM           2236 Job_1502772000001179648152403515924.log
+-a----         12/5/2026   9:41 AM           2233 Job_1502772000001179648169860109656.log
+-a----         12/5/2026  10:20 AM           2233 Job_1502772000001179648402350510460.log
+-a----         12/5/2026  10:36 AM        4149739 Job_1502772000001179648488137517316.log
+-a----         12/5/2026  10:46 AM        4187951 Job_1502772000001179648553188901252.log
+-a----        12/15/2026  12:52 PM       78476223 Job_1502772000001179735595786212324Date.log
+-a----        12/15/2026   1:31 PM       31321476 Job_1502772000001179735813725500748Date.log
+-a----        12/15/2026   2:00 PM       77826899 Job_1502772000001179735981608014424Date.log
+-a----        12/15/2026   4:22 PM       97713828 Job_1502772000001179736900157811624Date.log
+-a----        12/15/2026   5:30 PM       97705985 Job_1502772000001179737305213110348Date.log
+-a----        12/16/2026  12:04 PM        1287944 Job_1502772000001179744063862115180Date.log
+-a----        12/16/2026   3:32 PM         679194 Job_1502772000001179745313939604596Date.log
+-a----        12/17/2026   9:47 AM       92786044 Job_1502772000001179751769415114592Date.log
+-a----        12/17/2026  10:10 AM        3382203 Job_1502772000001179751898735012500Date.log
+-a----        12/17/2026  10:57 AM        3181272 Job_1502772000001179752183507810412Date.log
+-a----        12/17/2026  11:21 AM        4067405 Job_1502772000001179752374788014628Date.log
+-a----        12/17/2026  11:48 AM        3651218 Job_1502772000001179752537603107336Date.log
+-a----        12/17/2026  12:47 PM        4543790 Job_1502772000001179752845496809164Date.log
+-a----        12/17/2026   1:05 PM        1932626 Job_1502772000001179753026975008348Date.log
+-a----        12/17/2026   3:13 PM        1935733 Job_1502772000001179753793643102744Date.log
+-a----        12/17/2026   6:04 PM         100233 Job_1502772000001179754860416010972Date.log
+-a----        12/17/2026   6:35 PM        3594414 Job_1502772000001179754954332009320Date.log
+-a----        12/18/2026   3:33 PM         114622 Job_1502772000001179762593523009812Date.log
+-a----        12/18/2026   3:54 PM         114771 Job_1502772000001179762718074715180Date.log
+-a----        12/18/2026   6:38 PM        2233094 Job_1502772000001179763656138908652Date.log
+-a----        12/19/2026   3:09 PM         229360 Job_1502772000001179771086374511620Date.log
+-a----        12/19/2026   5:01 PM         228197 Job_1502772000001179771752921312608Date.log
+-a----        12/19/2026   5:14 PM         228434 Job_1502772000001179771833768203796Date.log
+-a----        12/19/2026   5:33 PM         228419 Job_1502772000001179771949714212444Date.log
+-a----        12/20/2026  11:23 AM         228728 Job_1502772000001179778362962203064Date.log
+-a----        12/22/2026   1:19 PM        2698834 Job_1502772000001179796148288408256Date.log
+-a----        12/22/2026   1:58 PM        2701954 Job_1502772000001179796388088313788Date.log
+-a----        12/22/2026   2:36 PM        2699412 Job_1502772000001179796608265710924Date.log
+-a----        12/15/2026  12:26 PM       78473343 Job_BatchParam.log
 
 
-PS D:\Shared\xPression\Publish\Output> Select-String .\Post_correspondence.log -Pattern "20262-12-18|12/18/2026" | Select -Last 20
-PS D:\Shared\xPression\Publish\Output> Get-Content .\Post_Batch.bat
-@ECHO OFF
-setlocal EnableExtensions EnableDelayedExpansion
-REM **************************************************************
-REM Move the produced output from xPression to the PFISH server
-REM PFISH has Vormetric on it so that is where we need to store the data
-REM Created 2.20.2017 By Oscar Coronado
-REM DEV fix: the completion-file line no longer runs a command named file.
-REM DEV fix: timestamp uses WMIC when it is installed, otherwise PowerShell.
-REM          Server 2025 does not include WMIC. An empty timestamp stops
-REM          the script before robocopy /move.
-REM Each step is appended to L:\xPression\joblogs\CorrBatchJob_steps.log
-REM A robocopy code of 8 or higher is also written to stderr for xPression.log.
-REM %1 = the env either DEV, TST, or PRD
-REM %2 = Policy,Correspondence, ASP or PPB
-REM %3 = Policy,Correspondence, or ASP
-REM Error codes for ROBOCOPY from https://ss64.com/nt/robocopy-exit.html
-REM                EQU : Equal
-REM                NEQ : Not equal
-REM                LSS : Less than <
-REM                LEQ : Less than or Equal <=
-REM                GTR : Greater than >
-REM                GEQ : Greater than or equal >=
-REM
-REM Deployment path: D:\Shared\xPression\Publish\Output\Post_Batch.bat
-REM **************************************************************
-REM Drive "X" is mapped to the PFISH server on the xPression server but.....
-REM xPression itself can't see so we need to use a UNC
-set "STEPLOG=%~dp0Write-StepLog.bat"
-set "datetime="
-set "DTS="
-where wmic >nul 2>&1
-if not errorlevel 1 (
-  FOR /f %%a IN ('WMIC OS GET Localdatetime ^| FIND "."') DO SET DTS=%%a
-)
-if defined DTS SET datetime=%DTS:~0,4%-%DTS:~4,2%-%DTS:~6,2%-%DTS:~8,2%-%DTS:~10,2%-%DTS:~12,2%
-if not defined datetime (
-  for /f %%a in ('powershell -NoProfile -Command "Get-Date -Format yyyy-MM-dd-HH-mm-ss"') do set "datetime=%%a"
-)
-if not defined datetime (
-  if exist "%STEPLOG%" call "%STEPLOG%" FAIL "%~nx0" "timestamp" "13" "WMIC and PowerShell both failed. No files were moved."
-  echo ERROR: Could not build a timestamp. No files were moved.
-  exit /b 13
-)
-if exist "%STEPLOG%" call "%STEPLOG%" START "%~nx0" "begin" "0" "env=%1 type=%2 name=%3 stamp=%datetime%"
-REM root variables
-set pfishroot=\\%1pfish02\data\
-set xprroot=D:\Shared\xPression\
+PS L:\xPression\joblogs>
+PS L:\xPression\joblogs> Select-String .\CorrBatchJob_steps.log -Pattern "2026-12-18|12/18/2026" | Select -Last 30
 
-REM PFISH variables
-set targetpath=%pfishroot%Output\%2
-set vendorpath=%targetpath%\Vendor
-set signalpath=%pfishroot%Output
-set target19047=%pfishroot%COR19047
-REM xPression variables
-set source=%xprroot%Publish\output\%2
-set attachmentpath=%xprroot%Attachments
-set customerdatapath=%xprroot%CustomerData
-set source19047=%xprroot%Publish\output\COR19047
-set batchserver=\\%1xpression01\shared\xPression\Publish\output
-set interactiveserver=\\%1xpression02\shared\xPression\Publish\output
+CorrBatchJob_steps.log:226:2026-12-18 03:05:32 START Correspondence_Compress.bat step=begin errorlevel=0
+D:\Shared\xPression\Publish\output\correspondence\Print
+CorrBatchJob_steps.log:227:2026-12-18 03:05:32 OK Correspondence_Compress.bat step=Copy Wolverine errorlevel=0
+D:\Shared\xPression\Publish\output\correspondence\Print\Client_Wolverine.ps
+CorrBatchJob_steps.log:228:2026-12-18 03:05:33 OK Correspondence_Compress.bat step=Delete Wolverine source
+errorlevel=0 D:\Shared\xPression\Publish\output\correspondence\Print\Client_Wolverine_*.ps
+CorrBatchJob_steps.log:229:2026-12-18 03:05:33 SKIP Correspondence_Compress.bat step=Copy AAA Life errorlevel=0 no
+Client_AAA_Life_*.ps
+CorrBatchJob_steps.log:230:2026-12-18 03:05:34 OK Correspondence_Compress.bat step=finished errorlevel=0
+CorrBatchJob_steps.log:231:2026-12-18 03:05:35 START Post_Batch.bat step=begin errorlevel=0 env=dev
+type=correspondence name=correspondence stamp=2026-12-18-03-05-35
+CorrBatchJob_steps.log:232:2026-12-18 03:05:36 OK Post_Batch.bat step=vendor robocopy errorlevel=0
+D:\Shared\xPression\Publish\output\correspondence\print\ \\devpfish02\data\Output\correspondence\Vendor Vendor*
+CorrBatchJob_steps.log:233:2026-12-18 03:05:37 OK Post_Batch.bat step=payload robocopy errorlevel=1
+D:\Shared\xPression\Publish\output\correspondence \\devpfish02\data\Output\correspondence\2026-12-18-03-05-35
+CorrBatchJob_steps.log:234:2026-12-18 03:05:37 OK Post_Batch.bat step=COR19047 robocopy errorlevel=0
+D:\Shared\xPression\Publish\output\COR19047 \\devpfish02\data\COR19047
+CorrBatchJob_steps.log:235:2026-12-18 03:05:38 OK Post_Batch.bat step=completion file errorlevel=0
+\\devpfish02\data\Output\correspondence\correspondence_complete.txt
+CorrBatchJob_steps.log:236:2026-12-18 03:05:38 OK Post_Batch.bat step=delete attachments errorlevel=0
+D:\Shared\xPression\Attachments
+CorrBatchJob_steps.log:237:2026-12-18 03:05:39 OK Post_Batch.bat step=delete customer xml errorlevel=0
+D:\Shared\xPression\CustomerData\correspondence.xml
+CorrBatchJob_steps.log:238:2026-12-18 03:05:40 OK Post_Batch.bat step=finished errorlevel=0
 
 
-ECHO Starting post batch run movement for: %datetime%
-REM the vendor file if it exists goes to its own folder as well as the print folder
-SET copycommand=%source%\print\ %vendorpath% Vendor*
-robocopy /np /ns /xx %copycommand%
-set "RC=%ERRORLEVEL%"
-echo ROBOCOPY return code after vendor processing: %RC%
-set or_variable=0
-IF %RC% equ 8 set or_variable=1
-IF %RC% equ 16 set or_variable=1
-IF %or_variable% equ 1 @echo Error: %RC% copying vendor data
-if exist "%STEPLOG%" (
-  if %RC% GEQ 8 (
-    call "%STEPLOG%" FAIL "%~nx0" "vendor robocopy" "%RC%" "%copycommand%"
-  ) else (
-    call "%STEPLOG%" OK "%~nx0" "vendor robocopy" "%RC%" "%copycommand%"
-  )
-)
+PS L:\xPression\joblogs> Get-Content .\CorrBatchJob_steps.log -Tail 30
+2026-12-22 03:03:48 START Correspondence_Compress.bat step=begin errorlevel=0 D:\Shared\xPression\Publish\output\correspondence\Print
+2026-12-22 03:03:49 OK Correspondence_Compress.bat step=Copy Wolverine errorlevel=0 D:\Shared\xPression\Publish\output\correspondence\Print\Client_Wolverine.ps
+2026-12-22 03:03:49 OK Correspondence_Compress.bat step=Delete Wolverine source errorlevel=0 D:\Shared\xPression\Publish\output\correspondence\Print\Client_Wolverine_*.ps
+2026-12-22 03:03:50 OK Correspondence_Compress.bat step=Copy AAA Life errorlevel=0 D:\Shared\xPression\Publish\output\correspondence\Print\Client_AAA_Life.ps
+2026-12-22 03:03:50 OK Correspondence_Compress.bat step=Delete AAA Life source errorlevel=0 D:\Shared\xPression\Publish\output\correspondence\Print\Client_AAA_Life_*.ps
+2026-12-22 03:03:51 OK Correspondence_Compress.bat step=finished errorlevel=0
+2026-12-22 03:03:52 START Post_Batch.bat step=begin errorlevel=0 env=dev type=correspondence name=correspondence stamp=2026-12-22-03-03-51
+2026-12-22 03:03:53 OK Post_Batch.bat step=vendor robocopy errorlevel=0 D:\Shared\xPression\Publish\output\correspondence\print\ \\devpfish02\data\Output\correspondence\Vendor Vendor*
+2026-12-22 03:03:54 OK Post_Batch.bat step=payload robocopy errorlevel=1 D:\Shared\xPression\Publish\output\correspondence \\devpfish02\data\Output\correspondence\2026-12-22-03-03-51
+2026-12-22 03:03:54 OK Post_Batch.bat step=COR19047 robocopy errorlevel=0 D:\Shared\xPression\Publish\output\COR19047 \\devpfish02\data\COR19047
+2026-12-22 03:03:55 OK Post_Batch.bat step=completion file errorlevel=0 \\devpfish02\data\Output\correspondence\correspondence_complete.txt
+2026-12-22 03:03:55 OK Post_Batch.bat step=delete attachments errorlevel=0 D:\Shared\xPression\Attachments
+2026-12-22 03:03:56 OK Post_Batch.bat step=delete customer xml errorlevel=0 D:\Shared\xPression\CustomerData\correspondence.xml
+2026-12-22 03:03:57 OK Post_Batch.bat step=finished errorlevel=0
+2026-12-22 11:23:31 START Post_Batch.bat step=begin errorlevel=0 env=dev type=policy name=policy stamp=2026-12-22-11-23-31
+2026-12-22 11:23:32 OK Post_Batch.bat step=vendor robocopy errorlevel=2 D:\Shared\xPression\Publish\output\policy\print\ \\devpfish02\data\Output\policy\Vendor Vendor*
+2026-12-22 11:23:38 OK Post_Batch.bat step=payload robocopy errorlevel=1 D:\Shared\xPression\Publish\output\policy \\devpfish02\data\Output\policy\2026-12-22-11-23-31
+2026-12-22 11:23:39 OK Post_Batch.bat step=COR19047 robocopy errorlevel=0 D:\Shared\xPression\Publish\output\COR19047 \\devpfish02\data\COR19047
+2026-12-22 11:23:40 OK Post_Batch.bat step=completion file errorlevel=0 \\devpfish02\data\Output\policy\policy_complete.txt
+2026-12-22 11:23:40 OK Post_Batch.bat step=delete attachments errorlevel=0 D:\Shared\xPression\Attachments
+2026-12-22 11:23:41 OK Post_Batch.bat step=delete customer xml errorlevel=0 D:\Shared\xPression\CustomerData\policy.xml
+2026-12-22 11:23:42 OK Post_Batch.bat step=finished errorlevel=0
+2026-12-22 11:50:07 START Post_Batch.bat step=begin errorlevel=0 env=dev type=policy name=policy stamp=2026-12-22-11-50-06
+2026-12-22 11:50:08 OK Post_Batch.bat step=vendor robocopy errorlevel=2 D:\Shared\xPression\Publish\output\policy\print\ \\devpfish02\data\Output\policy\Vendor Vendor*
+2026-12-22 11:50:09 OK Post_Batch.bat step=payload robocopy errorlevel=1 D:\Shared\xPression\Publish\output\policy \\devpfish02\data\Output\policy\2026-12-22-11-50-06
+2026-12-22 11:50:10 OK Post_Batch.bat step=COR19047 robocopy errorlevel=0 D:\Shared\xPression\Publish\output\COR19047 \\devpfish02\data\COR19047
+2026-12-22 11:50:10 OK Post_Batch.bat step=completion file errorlevel=0 \\devpfish02\data\Output\policy\policy_complete.txt
+2026-12-22 11:50:11 OK Post_Batch.bat step=delete attachments errorlevel=0 D:\Shared\xPression\Attachments
+2026-12-22 11:50:11 OK Post_Batch.bat step=delete customer xml errorlevel=0 D:\Shared\xPression\CustomerData\policy.xml
+2026-12-22 11:50:12 OK Post_Batch.bat step=finished errorlevel=0
+PS L:\xPression\joblogs> Get-Content .\CorrBatchJob_steps.log -Pattern "\bFAIL\b" | Select -Last 20
+Get-Content : A parameter cannot be found that matches parameter name 'Pattern'.
+At line:1 char:38
++ Get-Content .\CorrBatchJob_steps.log -Pattern "\bFAIL\b" | Select -La ...
++                                      ~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Get-Content], ParameterBindingException
+    + FullyQualifiedErrorId : NamedParameterNotFound,Microsoft.PowerShell.Commands.GetContentCommand
 
-if %1 equ dev (
-goto :Not_DEV
-)
+PS L:\xPression\joblogs> Select-String .\CorrBatchJob_steps.log -Pattern "\bFAIL\b" | Select -Last 20
 
-REM copy any outstanding 19047 text files from the interactive to the batch server
-SET copycommand=%interactiveserver%\COR19047 %batchserver%\COR19047
-echo %copycommand%
-robocopy /mov /np /ns %copycommand%
-set "RC=%ERRORLEVEL%"
-echo ROBOCOPY return code after copying from interactive to batch processing: %RC%
-set or_variable=0
-IF %RC% equ 8 set or_variable=1
-IF %RC% equ 16 set or_variable=1
-IF %or_variable% equ 1 @echo Error
-if exist "%STEPLOG%" (
-  if %RC% GEQ 8 (
-    call "%STEPLOG%" FAIL "%~nx0" "interactive COR19047 robocopy" "%RC%" "%copycommand%"
-  ) else (
-    call "%STEPLOG%" OK "%~nx0" "interactive COR19047 robocopy" "%RC%" "%copycommand%"
-  )
-)
-
-REM copy any outstanding emails for sending to agents
-SET copycommand=%interactiveserver%\Correspondence\email %batchserver%\Correspondence\email
-echo %copycommand%
-robocopy /mov /np /ns %copycommand%
-set "RC=%ERRORLEVEL%"
-echo ROBOCOPY return code after copying from interactive to batch processing: %RC%
-set or_variable=0
-IF %RC% equ 8 set or_variable=1
-IF %RC% equ 16 set or_variable=1
-IF %or_variable% equ 1 @echo Error
-if exist "%STEPLOG%" (
-  if %RC% GEQ 8 (
-    call "%STEPLOG%" FAIL "%~nx0" "interactive email robocopy" "%RC%" "%copycommand%"
-  ) else (
-    call "%STEPLOG%" OK "%~nx0" "interactive email robocopy" "%RC%" "%copycommand%"
-  )
-)
-
-:Not_DEV
-
-REM move the payload over to the pfish server
-SET copycommand=%source% %targetpath%\%datetime%
-robocopy /move /e /np /ns %copycommand%
-set "RC=%ERRORLEVEL%"
-echo ROBOCOPY return code after payload processing: %RC%
-set or_variable=0
-IF %RC% equ 8 set or_variable=1
-IF %RC% equ 16 set or_variable=1
-IF %or_variable% equ 1 @echo Error: %RC% copying batch payload
-if exist "%STEPLOG%" (
-  if %RC% GEQ 8 (
-    call "%STEPLOG%" FAIL "%~nx0" "payload robocopy" "%RC%" "%copycommand%"
-  ) else (
-    call "%STEPLOG%" OK "%~nx0" "payload robocopy" "%RC%" "%copycommand%"
-  )
-)
+CorrBatchJob_steps.log:2:unknown-time FAIL Post_Batch.bat step=vendor robocopy errorlevel=16
+D:\Shared\xPression\Publish\output\policy\print\ \\devpfish02\data\Output\policy\Vendor Vendor*
+CorrBatchJob_steps.log:10:unknown-time FAIL Post_Batch.bat step=vendor robocopy errorlevel=16
+D:\Shared\xPression\Publish\output\policy\print\ \\devpfish02\data\Output\policy\Vendor Vendor*
+CorrBatchJob_steps.log:18:unknown-time FAIL Post_Batch.bat step=vendor robocopy errorlevel=16
+D:\Shared\xPression\Publish\output\policy\print\ \\devpfish02\data\Output\policy\Vendor Vendor*
+CorrBatchJob_steps.log:78:2026-12-09 11:02:09 FAIL Post_Batch.bat step=vendor robocopy errorlevel=16
+D:\Shared\xPression\Publish\output\policy\print\ \\devpfish02\data\Output\policy\Vendor Vendor*
+CorrBatchJob_steps.log:79:2026-12-09 11:02:10 FAIL Post_Batch.bat step=payload robocopy errorlevel=16
+D:\Shared\xPression\Publish\output\policy \\devpfish02\data\Output\policy\2026-12-09-11-02-08
+CorrBatchJob_steps.log:94:2026-12-09 13:08:46 FAIL Post_Batch.bat step=vendor robocopy errorlevel=16
+D:\Shared\xPression\Publish\output\policy\print\ \\devpfish02\data\Output\policy\Vendor Vendor*
+CorrBatchJob_steps.log:95:2026-12-09 13:08:47 FAIL Post_Batch.bat step=payload robocopy errorlevel=16
+D:\Shared\xPression\Publish\output\policy \\devpfish02\data\Output\policy\2026-12-09-13-08-44
+CorrBatchJob_steps.log:102:2026-12-09 13:18:45 FAIL Post_Batch.bat step=vendor robocopy errorlevel=16
+D:\Shared\xPression\Publish\output\policy\print\ \\devpfish02\data\Output\policy\Vendor Vendor*
+CorrBatchJob_steps.log:103:2026-12-09 13:18:45 FAIL Post_Batch.bat step=payload robocopy errorlevel=16
+D:\Shared\xPression\Publish\output\policy \\devpfish02\data\Output\policy\2026-12-09-13-18-44
+CorrBatchJob_steps.log:110:2026-12-09 16:40:25 FAIL Post_Batch.bat step=vendor robocopy errorlevel=16
+D:\Shared\xPression\Publish\output\policy\print\ \\devpfish02\data\Output\policy\Vendor Vendor*
+CorrBatchJob_steps.log:111:2026-12-09 16:40:25 FAIL Post_Batch.bat step=payload robocopy errorlevel=16
+D:\Shared\xPression\Publish\output\policy \\devpfish02\data\Output\policy\2026-12-09-16-40-24
 
 
-REM move the completed 19047 requests to the PFISH server so L+ can make the requests
-SET copycommand=%source19047% %target19047%
-echo Processing 19047 files
-robocopy /mov /e /np /ns %copycommand%
-set "RC=%ERRORLEVEL%"
-echo ROBOCOPY return code after 19047 processing: %RC%
-set or_variable=0
-IF %RC% equ 8 set or_variable=1
-IF %RC% equ 16 set or_variable=1
-IF %or_variable% equ 1 @echo Error: %RC% copying 19047 payload
-if exist "%STEPLOG%" (
-  if %RC% GEQ 8 (
-    call "%STEPLOG%" FAIL "%~nx0" "COR19047 robocopy" "%RC%" "%copycommand%"
-  ) else (
-    call "%STEPLOG%" OK "%~nx0" "COR19047 robocopy" "%RC%" "%copycommand%"
-  )
-)
+PS L:\xPression\joblogs>
+PS L:\xPression\joblogs> dir "\\devpfish02\data\Output\Correspondence" | Sort LastWriteTime -Descending | Select -First 10 Name, LastWriteTime
+
+Name                LastWriteTime
+----                -------------
+Vendor              12/22/2026 3:03:50 AM
+2026-12-22-03-03-51 12/22/2026 3:03:46 AM
+2026-12-21-03-05-36 12/21/2026 3:05:31 AM
+2026-12-19-03-02-11 12/19/2026 3:02:06 AM
+2026-12-18-03-05-35 12/18/2026 3:05:29 AM
+2026-12-17-03-03-58 12/16/2026 2:51:58 PM
+2026-12-16-03-05-34 12/16/2026 3:05:28 AM
+2026-12-15-03-04-28 12/15/2026 3:04:20 AM
+2026-12-14-03-04-46 12/14/2026 3:04:41 AM
+2026-12-12-09-24-06 12/12/2026 9:23:49 AM
 
 
-
-REM write the completion file
-@echo %datetime% > %signalpath%\%2\%2_complete.txt
-set "RC=%ERRORLEVEL%"
-echo completion file error level
-echo %RC%
-IF %RC% gtr 1 @echo Error: %RC% writing signal file
-if exist "%STEPLOG%" (
-  if %RC% GEQ 1 (
-    call "%STEPLOG%" FAIL "%~nx0" "completion file" "%RC%" "%signalpath%\%2\%2_complete.txt"
-  ) else (
-    call "%STEPLOG%" OK "%~nx0" "completion file" "%RC%" "%signalpath%\%2\%2_complete.txt"
-  )
-)
-
-REM Delete the attachments and xml here. A missing file is logged as SKIP.
-REM A locked file is logged as FAIL and does not stop the script.
-
-if exist "%attachmentpath%\*.*" (
-  DEL /Q "%attachmentpath%\*.*" 2>nul
-  set "RC=!ERRORLEVEL!"
-) else (
-  set "RC=0"
-  if exist "%STEPLOG%" call "%STEPLOG%" SKIP "%~nx0" "delete attachments" "0" "no files in %attachmentpath%"
-  set "RC=SKIPPED"
-)
-if /I not "%RC%"=="SKIPPED" (
-  if exist "%STEPLOG%" (
-    if %RC% GEQ 1 (
-      call "%STEPLOG%" FAIL "%~nx0" "delete attachments" "%RC%" "%attachmentpath%"
-    ) else (
-      call "%STEPLOG%" OK "%~nx0" "delete attachments" "%RC%" "%attachmentpath%"
-    )
-  )
-)
-
-if exist "%customerdatapath%\%3.xml" (
-  DEL /Q "%customerdatapath%\%3.xml" 2>nul
-  set "RC=!ERRORLEVEL!"
-) else (
-  set "RC=0"
-  if exist "%STEPLOG%" call "%STEPLOG%" SKIP "%~nx0" "delete customer xml" "0" "file not present"
-  set "RC=SKIPPED"
-)
-if /I not "%RC%"=="SKIPPED" (
-  if exist "%STEPLOG%" (
-    if %RC% GEQ 1 (
-      call "%STEPLOG%" FAIL "%~nx0" "delete customer xml" "%RC%" "%customerdatapath%\%3.xml"
-    ) else (
-      call "%STEPLOG%" OK "%~nx0" "delete customer xml" "%RC%" "%customerdatapath%\%3.xml"
-    )
-  )
-)
-
-if exist "%STEPLOG%" call "%STEPLOG%" OK "%~nx0" "finished" "0" ""
-
-REM Don't care if the deletes fail, no need to abend the job so not checking errorlevel intentionally
-
-
-
-REM ERRORHANDLER We could do stuff here. For example we could write an error file that the XPR909R program looks for
-REM or what could we do here? For now lets leave it blank and come back to it remembering that ideally it would be
-REM great if xPression wrote the MRII files directly to CEBIT and the EMAIL files directly to the L+ share.
-REM with the caveat that the CEBIT output files don't have DOB, SSN, or APPID in them I can also
-REM make xPression write the payload directly to PFISH and this eliminates this script.
-PS D:\Shared\xPression\Publish\Output>
+PS L:\xPression\joblogs>
