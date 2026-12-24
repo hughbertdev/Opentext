@@ -1,50 +1,72 @@
-PS D:\Shared\xPression> $f = dir Job_*.log Where {$_.LastWriteTime.Hour -eq 3}
-Get-ChildItem : A positional parameter cannot be found that accepts argument '$_.LastWriteTime.Hour -eq 3'.
-At line:1 char:6
-+ $f = dir Job_*.log Where {$_.LastWriteTime.Hour -eq 3}
-+      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : InvalidArgument: (:) [Get-ChildItem], ParameterBindingException
-    + FullyQualifiedErrorId : PositionalParameterNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+PS D:\Shared\xPression> $j = dir Job_*0030179697620053705352.log
+PS D:\Shared\xPression> (Select-String $j.FullName -Pattern "\bERROR\b").Count
+1
+PS D:\Shared\xPression> (Select-String $j.FullName -Pattern "\bWARN\b").Count
+16
+PS D:\Shared\xPression> Select-String $j.FullName -Pattern "Unable to find publish status"
 
-PS D:\Shared\xPression> $f = dir Job_*.log  | Where {$_.LastWriteTime.Hour -eq 3}
-PS D:\Shared\xPression> Select-String -Path $f.FullName -Pattern "BATRUNEXIT_W_ERRLEVEL"
-
-Job_1502772000002179706256404205232.log:3099:2026-12-12 03:03:27.667 [main] 42738 INFO   - BATRUNEXIT_W_ERRLEVEL:
-Exiting BatchRunner2 with error level of 2
-Job_1502772000006179732183172102900.log:5772:2026-12-15 03:04:34.818 [main] 42294 INFO   - BATRUNEXIT_W_ERRLEVEL:
-Exiting BatchRunner2 with error level of 2
-Job_1502772000011179723546401705232.log:2881:2026-12-14 03:04:51.466 [main] 26753 INFO   - BATRUNEXIT_W_ERRLEVEL:
-Exiting BatchRunner2 with error level of 2
-Job_1502772000028179740830522805180.log:4578:2026-12-16 03:05:40.337 [main] 34295 INFO   - BATRUNEXIT_W_ERRLEVEL:
-Exiting BatchRunner2 with error level of 2
-Job_1502772000030179697620053705352.log:1980:2026-12-11 03:03:58.819 [main] 37706 INFO   - BATRUNEXIT_W_ERRLEVEL:
-Exiting BatchRunner2 with error level of 1
-Job_1502772000067179749460522705180.log:4950:2026-12-17 03:04:05.198 [main] 39307 INFO   - BATRUNEXIT_W_ERRLEVEL:
-Exiting BatchRunner2 with error level of 2
-Job_1502772000094179758110524305180.log:3595:2026-12-18 03:05:41.270 [main] 35148 INFO   - BATRUNEXIT_W_ERRLEVEL:
-Exiting BatchRunner2 with error level of 2
-Job_1502772000108179766730523305180.log:2955:2026-12-19 03:02:17.351 [main] 31440 INFO   - BATRUNEXIT_W_ERRLEVEL:
-Exiting BatchRunner2 with error level of 2
-Job_1502772000137179784030528605180.log:3593:2026-12-21 03:05:43.308 [main] 37144 INFO   - BATRUNEXIT_W_ERRLEVEL:
-Exiting BatchRunner2 with error level of 2
-Job_1502772000156179792660524805180.log:2508:2026-12-22 03:03:58.213 [main] 32085 INFO   - BATRUNEXIT_W_ERRLEVEL:
-Exiting BatchRunner2 with error level of 2
+Job_1502772000030179697620053705352.log:1954:2026-12-11 03:03:47.080 [main] 25967 WARN   - Unable to find publish
+status for a queued document. Ensure all queued documents for this job are available before the execution.
+Job_1502772000030179697620053705352.log:1956:2026-12-11 03:03:47.080 [main] 25967 WARN   - Unable to find publish
+status for a queued document. Ensure all queued documents for this job are available before the execution.
 
 
-PS D:\Shared\xPression> Select-String -Path $f.FullName -Pattern "JobDef name"
-PS D:\Shared\xPression> Select-String -Path $f.FullName -Pattern "AMOUNT_8.*format" | Group-Object Path | Select Name,Count
+PS D:\Shared\xPression> $j = dir Job_*0156179792660524805180.log
+PS D:\Shared\xPression> Select-String $j.FullName -Pattern "AMOUNT_8.*format" -Context 15,10
 
-Name                                                        Count
-----                                                        -----
-D:\Shared\xPression\Job_1502772000002179706256404205232.log     2
-D:\Shared\xPression\Job_1502772000006179732183172102900.log     6
-D:\Shared\xPression\Job_1502772000011179723546401705232.log     2
-D:\Shared\xPression\Job_1502772000028179740830522805180.log     2
-D:\Shared\xPression\Job_1502772000067179749460522705180.log     5
-D:\Shared\xPression\Job_1502772000094179758110524305180.log     3
-D:\Shared\xPression\Job_1502772000108179766730523305180.log     2
-D:\Shared\xPression\Job_1502772000137179784030528605180.log     3
-D:\Shared\xPression\Job_1502772000156179792660524805180.log     1
+  Job_1502772000156179792660524805180.log:1540:2026-12-22 03:03:42.925 [StandardInstantiationWorker_1] 16797 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]UM TextPieceLoader: TextPiece is added to cache. ID=86518
+  Job_1502772000156179792660524805180.log:1541:2026-12-22 03:03:42.925 [StandardInstantiationWorker_1] 16797 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]UM MergeDocument: PreparedContent is not in cache. ID=86518
+  Job_1502772000156179792660524805180.log:1542:2026-12-22 03:03:42.933 [StandardInstantiationWorker_1] 16805 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]UMerge: PreparedContent.replaceVariables
+  Job_1502772000156179792660524805180.log:1543:2026-12-22 03:03:42.933 [StandardInstantiationWorker_1] 16805 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]UMerge: setUseXMLVariableTrace:false
+  Job_1502772000156179792660524805180.log:1544:2026-12-22 03:03:42.933 [StandardInstantiationWorker_1] 16805 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]UMerge: replacing variable:CORRESPONDENCE.AMOUNT_4 value:1.20
+  Job_1502772000156179792660524805180.log:1545:2026-12-22 03:03:42.933 [StandardInstantiationWorker_1] 16805 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]UMerge: adding variable to list:CORRESPONDENCE.AMOUNT_4 value:1.20
+  Job_1502772000156179792660524805180.log:1546:2026-12-22 03:03:42.933 [StandardInstantiationWorker_1] 16805 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]CRObjectElement : End execute
+  Job_1502772000156179792660524805180.log:1547:2026-12-22 03:03:42.933 [StandardInstantiationWorker_1] 16805 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]CRObjectElement : Begin execute
+  Job_1502772000156179792660524805180.log:1548:2026-12-22 03:03:42.935 [StandardInstantiationWorker_1] 16807 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]UM TextPieceLoader: TextPiece is not in the cache. ID is 86770
+  Job_1502772000156179792660524805180.log:1549:2026-12-22 03:03:42.935 [StandardInstantiationWorker_1] 16807 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]TextPieceLoader : Begin loading text piece. Id is 86770
+  Job_1502772000156179792660524805180.log:1550:2026-12-22 03:03:42.947 [StandardInstantiationWorker_1] 16819 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]TextPieceLoader : End loading text piece
+  Job_1502772000156179792660524805180.log:1551:2026-12-22 03:03:42.947 [StandardInstantiationWorker_1] 16819 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]UM TextPieceLoader: TextPiece is added to cache. ID=86770
+  Job_1502772000156179792660524805180.log:1552:2026-12-22 03:03:42.949 [StandardInstantiationWorker_1] 16821 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]UM MergeDocument: PreparedContent is not in cache. ID=86770
+  Job_1502772000156179792660524805180.log:1553:2026-12-22 03:03:42.957 [StandardInstantiationWorker_1] 16829 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]UMerge: PreparedContent.replaceVariables
+  Job_1502772000156179792660524805180.log:1554:2026-12-22 03:03:42.958 [StandardInstantiationWorker_1] 16830 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]UMerge: setUseXMLVariableTrace:false
+> Job_1502772000156179792660524805180.log:1555:2026-12-22 03:03:42.958 [StandardInstantiationWorker_1] 16830 ERROR  -
+[UNIQUE_ID=5076077516POLN01081923]Error encountered while formatting variable [CORRESPONDENCE.AMOUNT_8] - value
+incompatible with format [value=1,634.64].  The variable will not be formatted
+  Job_1502772000156179792660524805180.log:1556:2026-12-22 03:03:42.959 [StandardInstantiationWorker_1] 16831 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]UMerge: replacing variable:CORRESPONDENCE.AMOUNT_8 value:1,634.64
+  Job_1502772000156179792660524805180.log:1557:2026-12-22 03:03:42.959 [StandardInstantiationWorker_1] 16831 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]UMerge: adding variable to list:CORRESPONDENCE.AMOUNT_8 value:1,634.64
+  Job_1502772000156179792660524805180.log:1558:2026-12-22 03:03:42.960 [StandardInstantiationWorker_1] 16832 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]CRObjectElement : End execute
+  Job_1502772000156179792660524805180.log:1559:2026-12-22 03:03:42.960 [StandardInstantiationWorker_1] 16832 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]CRObjectElement : Begin execute
+  Job_1502772000156179792660524805180.log:1560:2026-12-22 03:03:42.960 [StandardInstantiationWorker_1] 16832 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]UM TextPieceLoader: TextPiece is not in the cache. ID is 86524
+  Job_1502772000156179792660524805180.log:1561:2026-12-22 03:03:42.960 [StandardInstantiationWorker_1] 16832 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]TextPieceLoader : Begin loading text piece. Id is 86524
+  Job_1502772000156179792660524805180.log:1562:2026-12-22 03:03:42.974 [StandardInstantiationWorker_1] 16846 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]TextPieceLoader : End loading text piece
+  Job_1502772000156179792660524805180.log:1563:2026-12-22 03:03:42.976 [StandardInstantiationWorker_1] 16848 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]UM TextPieceLoader: TextPiece is added to cache. ID=86524
+  Job_1502772000156179792660524805180.log:1564:2026-12-22 03:03:42.976 [StandardInstantiationWorker_1] 16848 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]UM MergeDocument: PreparedContent is not in cache. ID=86524
+  Job_1502772000156179792660524805180.log:1565:2026-12-22 03:03:42.984 [StandardInstantiationWorker_1] 16856 DEBUG  -
+[UNIQUE_ID=5076077516POLN01081923]UMerge: PreparedContent.replaceVariables
 
 
 PS D:\Shared\xPression>
