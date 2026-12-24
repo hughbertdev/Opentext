@@ -1,205 +1,121 @@
-PS L:\xPression\Liberty\xPression\logs> hostname
-DEVXPRESSION03
-PS L:\xPression\Liberty\xPression\logs> cd L:\xPression\Liberty\xPression\logs\
-PS L:\xPression\Liberty\xPression\logs> Select-String .\messages.log -Pattern "QuartzScheduler" | Select -Last 20
+PS D:\Shared\xPression> Select-String .\CustomerData\Schema\Correspondence.xsd -Pattern "AMOUNT_8" -Context 3,3
+
+  CustomerData\Schema\Correspondence.xsd:299:                   <xs:element name="AMOUNT_5" type="xs:string" minOccurs="0"/>
+  CustomerData\Schema\Correspondence.xsd:300:                   <xs:element name="AMOUNT_6" type="xs:string" minOccurs="0"/>
+  CustomerData\Schema\Correspondence.xsd:301:                   <xs:element name="AMOUNT_7" type="xs:string" minOccurs="0"/>
+> CustomerData\Schema\Correspondence.xsd:302:                   <xs:element name="AMOUNT_8" type="xs:string" minOccurs="0"/>
+  CustomerData\Schema\Correspondence.xsd:303:                   <xs:element name="AMOUNT_9" type="xs:string" minOccurs="0"/>
+  CustomerData\Schema\Correspondence.xsd:304:                   <xs:element name="AMOUNT_10" type="xs:string" minOccurs="0"/>
+  CustomerData\Schema\Correspondence.xsd:305:                   <xs:element name="AMOUNT_11" type="xs:string" minOccurs="0"/>
+
+
+PS D:\Shared\xPression> Select-String .\CustomerData\Schema\Old\Correspondence.xsd -Pattern "AMOUNT_8" -Context 3,3
+
+  CustomerData\Schema\Old\Correspondence.xsd:299:                       <xs:element name="AMOUNT_5" type="xs:string" minOccurs="0"/>
+  CustomerData\Schema\Old\Correspondence.xsd:300:                       <xs:element name="AMOUNT_6" type="xs:string" minOccurs="0"/>
+  CustomerData\Schema\Old\Correspondence.xsd:301:                       <xs:element name="AMOUNT_7" type="xs:string" minOccurs="0"/>
+> CustomerData\Schema\Old\Correspondence.xsd:302:                       <xs:element name="AMOUNT_8" type="xs:string" minOccurs="0"/>
+  CustomerData\Schema\Old\Correspondence.xsd:303:                       <xs:element name="AMOUNT_9" type="xs:string" minOccurs="0"/>
+  CustomerData\Schema\Old\Correspondence.xsd:304:                       <xs:element name="AMOUNT_10" type="xs:string" minOccurs="0"/>
+  CustomerData\Schema\Old\Correspondence.xsd:305:                       <xs:element name="AMOUNT_11" type="xs:string" minOccurs="0"/>
+
+
+PS D:\Shared\xPression> Select-Striing .\Backup-2026-12-05-CustomerData\Schema\Correspondence.xsd -Pattern "AMOUNT_8" -Context 3,3
+Select-Striing : The term 'Select-Striing' is not recognized as the name of a cmdlet, function, script file, or
+operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try
+again.
+At line:1 char:1
++ Select-Striing .\Backup-2026-12-05-CustomerData\Schema\Correspondence ...
++ ~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Select-Striing:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\Shared\xPression> Select-String .\Backup-2026-12-05-CustomerData\Schema\Correspondence.xsd -Pattern "AMOUNT_8" -Context 3,3
+
+  Backup-2026-12-05-CustomerData\Schema\Correspondence.xsd:299:                 <xs:element name="AMOUNT_5" type="xs:string"
+minOccurs="0"/>
+  Backup-2026-12-05-CustomerData\Schema\Correspondence.xsd:300:                 <xs:element name="AMOUNT_6" type="xs:string"
+minOccurs="0"/>
+  Backup-2026-12-05-CustomerData\Schema\Correspondence.xsd:301:                 <xs:element name="AMOUNT_7" type="xs:string"
+minOccurs="0"/>
+> Backup-2026-12-05-CustomerData\Schema\Correspondence.xsd:302:                 <xs:element name="AMOUNT_8" type="xs:string"
+minOccurs="0"/>
+  Backup-2026-12-05-CustomerData\Schema\Correspondence.xsd:303:                 <xs:element name="AMOUNT_9" type="xs:string"
+minOccurs="0"/>
+  Backup-2026-12-05-CustomerData\Schema\Correspondence.xsd:304:                 <xs:element name="AMOUNT_10" type="xs:string"
+minOccurs="0"/>
+  Backup-2026-12-05-CustomerData\Schema\Correspondence.xsd:305:                 <xs:element name="AMOUNT_11" type="xs:string"
+minOccurs="0"/>
+
+
+PS D:\Shared\xPression> Select-String .\CustomerData\correspondence.xml -Pattern '<AMOUNT_8>[^<]*</AMOUNT_8>' -AllMatches | ForEach-Object {$_.Matches.Value} | Select -First 20
+<AMOUNT_8>.00</AMOUNT_8>
+<AMOUNT_8>.00</AMOUNT_8>
+<AMOUNT_8>.00</AMOUNT_8>
+<AMOUNT_8>.00</AMOUNT_8>
+<AMOUNT_8>.00</AMOUNT_8>
+<AMOUNT_8>.00</AMOUNT_8>
+<AMOUNT_8>.00</AMOUNT_8>
+<AMOUNT_8>.00</AMOUNT_8>
+<AMOUNT_8>.00</AMOUNT_8>
+<AMOUNT_8>.00</AMOUNT_8>
+<AMOUNT_8>.00</AMOUNT_8>
+<AMOUNT_8>.00</AMOUNT_8>
+<AMOUNT_8>.00</AMOUNT_8>
+<AMOUNT_8>.00</AMOUNT_8>
+<AMOUNT_8>.00</AMOUNT_8>
+<AMOUNT_8>.00</AMOUNT_8>
+<AMOUNT_8>.00</AMOUNT_8>
+<AMOUNT_8>.00</AMOUNT_8>
+<AMOUNT_8>.00</AMOUNT_8>
+<AMOUNT_8>.00</AMOUNT_8>
+PS D:\Shared\xPression> cd L:\xPression\Liberty\xPression\logs\
+PS L:\xPression\Liberty\xPression\logs> dir message* | Select Name,Length,LastWritetime
+
+Name                               Length LastWriteTime
+----                               ------ -------------
+messages.log                     15247270 12/23/2026 6:05:27 PM
+messages_26.12.15_16.14.31.0.log 20971201 12/15/2026 4:14:31 PM
+messages_26.12.15_16.15.44.0.log 20971399 12/15/2026 4:15:44 PM
+messages_26.12.15_16.17.03.0.log 20971235 12/15/2026 4:17:03 PM
+messages_26.12.15_16.18.22.0.log 20971414 12/15/2026 4:18:22 PM
+messages_26.12.15_16.19.44.0.log 20971446 12/15/2026 4:19:44 PM
+messages_26.12.15_16.20.54.0.log 20971497 12/15/2026 4:20:54 PM
+messages_26.12.15_16.22.11.0.log 20971484 12/15/2026 4:22:11 PM
+messages_26.12.15_17.18.48.0.log 20971328 12/15/2026 5:18:48 PM
+messages_26.12.15_17.20.13.0.log 20971159 12/15/2026 5:20:13 PM
+messages_26.12.15_17.21.40.0.log 20971311 12/15/2026 5:21:40 PM
+messages_26.12.15_17.22.51.0.log 20971106 12/15/2026 5:22:51 PM
+messages_26.12.15_17.24.21.0.log 20971450 12/15/2026 5:24:21 PM
+messages_26.12.15_17.25.37.0.log 20971459 12/15/2026 5:25:37 PM
+messages_26.12.15_17.26.58.0.log 20971394 12/15/2026 5:26:58 PM
+messages_26.12.15_17.28.24.0.log 20971351 12/15/2026 5:28:24 PM
+messages_26.12.15_17.29.57.0.log 20971272 12/15/2026 5:29:57 PM
+messages_26.12.16_14.51.51.0.log 20971346 12/16/2026 2:51:51 PM
+messages_26.12.17_09.29.56.0.log 20971420 12/17/2026 9:29:56 AM
+messages_26.12.17_09.31.38.0.log 20971419 12/17/2026 9:31:38 AM
+messages_26.12.17_09.33.24.0.log 20971425 12/17/2026 9:33:24 AM
+messages_26.12.17_09.35.19.0.log 20971496 12/17/2026 9:35:19 AM
+messages_26.12.17_09.37.05.0.log 20969799 12/17/2026 9:37:05 AM
+messages_26.12.17_09.38.44.0.log 20971487 12/17/2026 9:38:44 AM
+messages_26.12.17_09.40.29.0.log 20971399 12/17/2026 9:40:29 AM
+messages_26.12.17_09.42.21.0.log 20971419 12/17/2026 9:42:21 AM
+messages_26.12.17_09.44.11.0.log 20971326 12/17/2026 9:44:11 AM
+messages_26.12.17_09.46.57.0.log 20971430 12/17/2026 9:46:57 AM
+messages_26.12.17_11.17.06.0.log 20971307 12/17/2026 11:17:06 AM
+messages_26.12.17_13.00.44.0.log 20971497 12/17/2026 1:00:44 PM
+
+
+PS L:\xPression\Liberty\xPression\logs> Select-String -Path .\messages*.log -Pattern "QuartzScheduler.*is putting into queue" | Select -Last 30
 
 messages.log:45264:[12/18/26, 3:05:05:233 EST] 000000b7 SystemOut                                                    O
 2026-12-18 03:05:05,233 [QuartzScheduler_Worker-38] INFO   - [RequestID=61532] is putting into queue.
+messages_26.12.16_14.51.51.0.log:50281:[12/16/26, 3:05:05:220 EST] 000000a8 SystemOut
+                  O 2026-12-16 03:05:05,220 [QuartzScheduler_Worker-23] INFO   - [RequestID=61530] is putting into
+queue.
+messages_26.12.17_09.29.56.0.log:23510:[12/17/26, 3:03:25:222 EST] 000000d3 SystemOut
+                  O 2026-12-17 03:03:25,222 [QuartzScheduler_Worker-66] INFO   - [RequestID=61531] is putting into
+queue.
 
 
-PS L:\xPression\Liberty\xPression\logs> Select-String .\messages.log -Pattern "is putting into queue" | Select -Last 20
-
-messages.log:45264:[12/18/26, 3:05:05:233 EST] 000000b7 SystemOut                                                    O
-2026-12-18 03:05:05,233 [QuartzScheduler_Worker-38] INFO   - [RequestID=61532] is putting into queue.
-
-
-PS L:\xPression\Liberty\xPression\logs> cd D:\Shared\xPression\
-PS D:\Shared\xPression> dir -Recurse -File -Include *.xml, *.xsd, *.xsl | Select-String -Pattern "AMOUNT_8" -List | Select Path
-
-Path
-----
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\AS MASS\correspondence1724b.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\Cleanup\occorrespondence.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\Cleanup\oscarcorrespondence.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\CustomerDataFromEMC\correspondenceBM2.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\CustomerDataFromEMC\correspondenceBM3.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\CustomerDataFromEMC\Gold_Correspondence_Unique.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\DMAT17\correspondence19179.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\ET OTAF\correspondenceETOTAF.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\FastNY\correspondence_Interactive_10873.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\FastNY\correspondence_Interactive_17247.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\FastNY\correspondence_Interactive_All - Copy.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Intergrity2D\correspondence_Interac...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Intergrity2D\Gold_Correspondence_Un...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Intergrity2D\JenListcorrespondence.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\JasonSig\CorrespondenceJasonSigBatc...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\JasonSig\CorrespondenceJasonSigDecl...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\JasonSig\CorrespondenceJasonSigDecO...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\JasonSig\correspondenceJasonSigET.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\JasonSig\CorrespondenceJasonSigInte...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\NoMoneyOrders\correspondenceDeliver...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\BM2correspondence.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\BM3correspondence.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondence19003.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondence19455.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondenceAccDeath.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondenceAdrAdj.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondenceAtNear.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondenceClaimsIn.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondenceClaimsSig.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondenceClaimsSigNYXDB.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondenceCLPay.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondenceEFTReturned.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondenceMSAdrChgB.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondenceMSAdrChgI.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondence_19088.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_19090I.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondence_19167.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_1X006.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondence_25350.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_Ben_Joint.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_CL_Denial.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_CL_Eval_NH.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_CL_Eval_NH_INT.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_CL_Followup_Batch_19...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_GWAS25167.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_InclInfo_26559.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondence_Integrity.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_IV_Ben_Form_REQ.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_IV_Name_Form_REQ_246...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_IV_Owner_18800.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_LegalNotice.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_MedSig.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondence_MillimanBAT.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondence_MillimanINT.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_MS_Owner_Name(8).xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_Rate_Chg_Bands_18655...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_ReqInfo_26560.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_RMD11855.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_SV_Form_Req_15186.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_SV_Form_Req_AuthforR...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_XDB_Setup.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\BM2correspondence.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\BM3correspondence.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceAllEOBNJPayment.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceAllEOBNJPaymentDMT.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceAPLBatch.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceBM2Fast.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\CorrespondenceBM2SA.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceBM3Fast.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceBM3FastNoGIWLFAST.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceBM3Fastold.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\CorrespondenceBM3SA.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceDMTerm.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceEOBGIWL.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceEOBGIWLFuneral.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceEOBMLTADEATH.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceEOBMLTAINJURY.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceETI.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceFreeLook.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceFullSurr.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceIVR_Stephen.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceMLTAEOBAll.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondencePremLoanBatch.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondencePremLoanInt.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceRecRem.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\Correspondence_19090.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_AccDeath.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_ApplInc_19167I.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_BeneChg.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_CCDecline.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_CLIntDeath.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_CLSetOpt27373.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_EFTReturned.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_InitialPmtFail.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\Correspondence_IVR.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\Correspondence_IV_Name_Form_REQ_24634.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_LoanReq.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_OwnChg_21199I.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_RateBand.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\Correspondence_RegConf.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_ReplNotif_10469B.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_RPUProc_10874B.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\Correspondence_Withdraw19178.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_Withdraw19178x.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\Gold_Correspondence_Unique.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\Schema\Old\Correspondence.xsd
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\Schema\correspondence.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\Schema\Correspondence.xsd
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\Schema\correspondenceallfields.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\2022_Phil_Latrina\Correspondence\...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\2022_Phil_Latrina\Correspondence\...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\2022_Phil_Latrina\Correspondence\...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\Correspondence\3AddressLines.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\Correspondence\correspondence1900...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\Correspondence\correspondence1916...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\Correspondence\correspondence2437...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\Correspondence\correspondence2453...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\Correspondence\correspondenceClai...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\Correspondence\correspondenceCLAI...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\Correspondence\correspondenceCLAI...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\Correspondence\correspondenceCLAI...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\Correspondence\correspondenceCLBa...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\Correspondence\correspondenceCont...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\Correspondence\CorrespondenceSPIA...
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\xcorrespondenceBM2.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\xPressionUpgrade\Gold_Correspondence_Unique.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\APS_correspondence.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - ALL STATES.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - Copy (2).xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - Copy (3).xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - Copy (4).xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - Copy (5) - Copy.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - Copy (5).xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - Copy (6).xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - Copy (7).xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - Copy.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - DEV.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - FAIR.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - FRAN.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\Correspondence - JZ TESTING.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - KATHY.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - OTAF.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - RMD.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - SAVE CLAIMS.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - T220083135.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondenceJEN.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondenceJenNY.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondenceNYBatch.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence_oscar.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence_save_4-2.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\DECLINE_POSTPONE_19047O_OWN.xml
-D:\Shared\xPression\Backup-2026-12-05-CustomerData\Jen_correspondence.xml
-D:\Shared\xPression\CustomerData\Schema\Old\Correspondence.xsd
-D:\Shared\xPression\CustomerData\Schema\Correspondence.xsd
-D:\Shared\xPression\CustomerData\SignatureData\Correspondence\3AddressLines.xml
-D:\Shared\xPression\CustomerData\SignatureData\Correspondence\correspondence.xml
-D:\Shared\xPression\CustomerData\SignatureData\Correspondence\correspondence19003.xml
-D:\Shared\xPression\CustomerData\SignatureData\Correspondence\correspondence19167.xml
-D:\Shared\xPression\CustomerData\SignatureData\Correspondence\correspondence24536validation.xml
-D:\Shared\xPression\CustomerData\SignatureData\Correspondence\correspondenceClaimsIn.xml
-D:\Shared\xPression\CustomerData\SignatureData\Correspondence\correspondenceCLBatch.xml
-D:\Shared\xPression\CustomerData\SignatureData\Correspondence\CorrespondenceSPIA22761.xml
-D:\Shared\xPression\CustomerData\SignatureData\correspondenceBM2.xml
-D:\Shared\xPression\CustomerData\correspondence - ALL STATES.xml
-D:\Shared\xPression\CustomerData\correspondence.xml
-D:\Shared\xPression\CustomerData\correspondence_oscar.xml
-
-
-PS D:\Shared\xPression> Get-Culture
-
-LCID             Name             DisplayName
-----             ----             -----------
-1033             en-US            English (United States)
-
-
-PS D:\Shared\xPression> Get-WinSystemLocale
-
-LCID             Name             DisplayName
-----             ----             -----------
-1033             en-US            English (United States)
-
-
-PS D:\Shared\xPression>
+PS L:\xPression\Liberty\xPression\logs>
