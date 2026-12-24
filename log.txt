@@ -1,91 +1,205 @@
-PS L:\xPression\joblogs> cd D:\Shared\xPression\
-PS D:\Shared\xPression> dir Job_*.log | Where {$_.LastWriteTime -ge "12/22/2026 03:00" -and $_.LastWriteTime -lt "12/22/2026 03:10"} | Select Name, Length, LastWriteTime
+PS L:\xPression\Liberty\xPression\logs> hostname
+DEVXPRESSION03
+PS L:\xPression\Liberty\xPression\logs> cd L:\xPression\Liberty\xPression\logs\
+PS L:\xPression\Liberty\xPression\logs> Select-String .\messages.log -Pattern "QuartzScheduler" | Select -Last 20
 
-Name                                    Length LastWriteTime
-----                                    ------ -------------
-Job_1502772000156179792660524805180.log 512920 12/22/2026 3:03:58 AM
-
-
-PS D:\Shared\xPression> $p = "\\devpfish02\data\Output\Correspondence"
-PS D:\Shared\xPression> dir "$p\2026-12-22-03-03-51" -Recurse -File | Group Extension | Select Name, Count
-
-Name Count
----- -----
-.pdf     1
-.ps      2
+messages.log:45264:[12/18/26, 3:05:05:233 EST] 000000b7 SystemOut                                                    O
+2026-12-18 03:05:05,233 [QuartzScheduler_Worker-38] INFO   - [RequestID=61532] is putting into queue.
 
 
-PS D:\Shared\xPression> dir "$p\2026-12-18-03-05-35" -Recurse -File | Group Extension | Select Name,Count
+PS L:\xPression\Liberty\xPression\logs> Select-String .\messages.log -Pattern "is putting into queue" | Select -Last 20
 
-Name Count
----- -----
-.pdf     1
-.ps      1
+messages.log:45264:[12/18/26, 3:05:05:233 EST] 000000b7 SystemOut                                                    O
+2026-12-18 03:05:05,233 [QuartzScheduler_Worker-38] INFO   - [RequestID=61532] is putting into queue.
 
 
-PS D:\Shared\xPression> dir "\\devpfish02\data\Output\Policy" | Sort LastWriteTime -Descending | Select -First 10 Name,LastWriteTime
+PS L:\xPression\Liberty\xPression\logs> cd D:\Shared\xPression\
+PS D:\Shared\xPression> dir -Recurse -File -Include *.xml, *.xsd, *.xsl | Select-String -Pattern "AMOUNT_8" -List | Select Path
 
-Name                                LastWriteTime
-----                                -------------
-2026-12-22-11-50-17-576304_Print_Me 12/22/2026 11:50:18 AM
-policy_complete.txt                 12/22/2026 11:50:10 AM
-2026-12-22-11-50-06                 12/22/2026 11:47:53 AM
-Vendor                              12/22/2026 11:47:53 AM
-2026-12-22-11-23-31                 12/22/2026 11:05:13 AM
-2026-12-21-10-21-49                 12/21/2026 10:19:40 AM
-2026-12-14-11-30-07-077737_Print_Me 12/14/2026 11:30:28 AM
-2026-12-14-11-29-37                 12/13/2026 5:25:37 PM
-2026-12-12-09-29-31-007790_Print_Me 12/12/2026 9:29:51 AM
-2026-12-12-09-28-47                 12/11/2026 3:07:07 PM
+Path
+----
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\AS MASS\correspondence1724b.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\Cleanup\occorrespondence.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\Cleanup\oscarcorrespondence.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\CustomerDataFromEMC\correspondenceBM2.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\CustomerDataFromEMC\correspondenceBM3.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\CustomerDataFromEMC\Gold_Correspondence_Unique.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\DMAT17\correspondence19179.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\ET OTAF\correspondenceETOTAF.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\FastNY\correspondence_Interactive_10873.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\FastNY\correspondence_Interactive_17247.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\FastNY\correspondence_Interactive_All - Copy.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Intergrity2D\correspondence_Interac...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Intergrity2D\Gold_Correspondence_Un...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Intergrity2D\JenListcorrespondence.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\JasonSig\CorrespondenceJasonSigBatc...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\JasonSig\CorrespondenceJasonSigDecl...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\JasonSig\CorrespondenceJasonSigDecO...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\JasonSig\correspondenceJasonSigET.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\JasonSig\CorrespondenceJasonSigInte...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\NoMoneyOrders\correspondenceDeliver...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\BM2correspondence.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\BM3correspondence.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondence19003.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondence19455.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondenceAccDeath.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondenceAdrAdj.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondenceAtNear.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondenceClaimsIn.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondenceClaimsSig.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondenceClaimsSigNYXDB.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondenceCLPay.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondenceEFTReturned.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondenceMSAdrChgB.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondenceMSAdrChgI.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondence_19088.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_19090I.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondence_19167.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_1X006.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondence_25350.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_Ben_Joint.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_CL_Denial.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_CL_Eval_NH.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_CL_Eval_NH_INT.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_CL_Followup_Batch_19...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_GWAS25167.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_InclInfo_26559.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondence_Integrity.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_IV_Ben_Form_REQ.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_IV_Name_Form_REQ_246...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_IV_Owner_18800.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_LegalNotice.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_MedSig.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondence_MillimanBAT.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\correspondence_MillimanINT.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_MS_Owner_Name(8).xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_Rate_Chg_Bands_18655...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_ReqInfo_26560.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_RMD11855.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_SV_Form_Req_15186.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_SV_Form_Req_AuthforR...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\MSRs-Random\Correspondence_XDB_Setup.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\BM2correspondence.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\BM3correspondence.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceAllEOBNJPayment.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceAllEOBNJPaymentDMT.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceAPLBatch.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceBM2Fast.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\CorrespondenceBM2SA.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceBM3Fast.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceBM3FastNoGIWLFAST.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceBM3Fastold.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\CorrespondenceBM3SA.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceDMTerm.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceEOBGIWL.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceEOBGIWLFuneral.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceEOBMLTADEATH.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceEOBMLTAINJURY.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceETI.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceFreeLook.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceFullSurr.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceIVR_Stephen.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceMLTAEOBAll.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondencePremLoanBatch.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondencePremLoanInt.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondenceRecRem.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\Correspondence_19090.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_AccDeath.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_ApplInc_19167I.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_BeneChg.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_CCDecline.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_CLIntDeath.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_CLSetOpt27373.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_EFTReturned.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_InitialPmtFail.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\Correspondence_IVR.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\Correspondence_IV_Name_Form_REQ_24634.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_LoanReq.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_OwnChg_21199I.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_RateBand.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\Correspondence_RegConf.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_ReplNotif_10469B.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_RPUProc_10874B.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\Correspondence_Withdraw19178.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\correspondence_Withdraw19178x.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\PAS\Gold_Correspondence_Unique.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\Schema\Old\Correspondence.xsd
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\Schema\correspondence.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\Schema\Correspondence.xsd
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\Schema\correspondenceallfields.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\2022_Phil_Latrina\Correspondence\...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\2022_Phil_Latrina\Correspondence\...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\2022_Phil_Latrina\Correspondence\...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\Correspondence\3AddressLines.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\Correspondence\correspondence1900...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\Correspondence\correspondence1916...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\Correspondence\correspondence2437...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\Correspondence\correspondence2453...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\Correspondence\correspondenceClai...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\Correspondence\correspondenceCLAI...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\Correspondence\correspondenceCLAI...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\Correspondence\correspondenceCLAI...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\Correspondence\correspondenceCLBa...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\Correspondence\correspondenceCont...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\Correspondence\CorrespondenceSPIA...
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\SignatureData\xcorrespondenceBM2.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\xPressionUpgrade\Gold_Correspondence_Unique.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\APS_correspondence.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - ALL STATES.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - Copy (2).xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - Copy (3).xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - Copy (4).xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - Copy (5) - Copy.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - Copy (5).xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - Copy (6).xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - Copy (7).xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - Copy.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - DEV.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - FAIR.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - FRAN.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\Correspondence - JZ TESTING.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - KATHY.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - OTAF.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - RMD.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - SAVE CLAIMS.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence - T220083135.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondenceJEN.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondenceJenNY.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondenceNYBatch.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence_oscar.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\correspondence_save_4-2.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\DECLINE_POSTPONE_19047O_OWN.xml
+D:\Shared\xPression\Backup-2026-12-05-CustomerData\Jen_correspondence.xml
+D:\Shared\xPression\CustomerData\Schema\Old\Correspondence.xsd
+D:\Shared\xPression\CustomerData\Schema\Correspondence.xsd
+D:\Shared\xPression\CustomerData\SignatureData\Correspondence\3AddressLines.xml
+D:\Shared\xPression\CustomerData\SignatureData\Correspondence\correspondence.xml
+D:\Shared\xPression\CustomerData\SignatureData\Correspondence\correspondence19003.xml
+D:\Shared\xPression\CustomerData\SignatureData\Correspondence\correspondence19167.xml
+D:\Shared\xPression\CustomerData\SignatureData\Correspondence\correspondence24536validation.xml
+D:\Shared\xPression\CustomerData\SignatureData\Correspondence\correspondenceClaimsIn.xml
+D:\Shared\xPression\CustomerData\SignatureData\Correspondence\correspondenceCLBatch.xml
+D:\Shared\xPression\CustomerData\SignatureData\Correspondence\CorrespondenceSPIA22761.xml
+D:\Shared\xPression\CustomerData\SignatureData\correspondenceBM2.xml
+D:\Shared\xPression\CustomerData\correspondence - ALL STATES.xml
+D:\Shared\xPression\CustomerData\correspondence.xml
+D:\Shared\xPression\CustomerData\correspondence_oscar.xml
 
 
-PS D:\Shared\xPression> $f
-Job_1502772000094179758110524305180.log
-PS D:\Shared\xPression> $f = "Job_1502772000156179792660524805180.log"
-PS D:\Shared\xPression> $f
-Job_1502772000156179792660524805180.log
-PS D:\Shared\xPression> Select-String $f -Pattern "BATRUNEXIT|BATRUNJOB_IS_COMPLETE|Job takes"
+PS D:\Shared\xPression> Get-Culture
 
-Job_1502772000156179792660524805180.log:2507:2026-12-22 03:03:58.212 [main] 32084 INFO   - BATRUNJOB_IS_COMPLETE: Job
-has completed.
-Job_1502772000156179792660524805180.log:2508:2026-12-22 03:03:58.213 [main] 32085 INFO   - BATRUNEXIT_W_ERRLEVEL:
-Exiting BatchRunner2 with error level of 2
-Job_1502772000156179792660524805180.log:2509:2026-12-22 03:03:58.213 [main] 32085 INFO   - Job takes 24582 ms.
+LCID             Name             DisplayName
+----             ----             -----------
+1033             en-US            English (United States)
 
 
-PS D:\Shared\xPression> Select-String $f -Pattern "Error encountered while formatting"
+PS D:\Shared\xPression> Get-WinSystemLocale
 
-Job_1502772000156179792660524805180.log:1555:2026-12-22 03:03:42.958 [StandardInstantiationWorker_1] 16830 ERROR  -
-[UNIQUE_ID=5076077516POLN01081923]Error encountered while formatting variable [CORRESPONDENCE.AMOUNT_8] - value
-incompatible with format [value=1,634.64].  The variable will not be formatted
-
-
-PS D:\Shared\xPression> Select-String $f -Pattern "Unable to find publish status"
-
-Job_1502772000156179792660524805180.log:2480:2026-12-22 03:03:48.141 [main] 22013 WARN   - Unable to find publish
-status for a queued document. Ensure all queued documents for this job are available before the execution.
-Job_1502772000156179792660524805180.log:2482:2026-12-22 03:03:48.141 [main] 22013 WARN   - Unable to find publish
-status for a queued document. Ensure all queued documents for this job are available before the execution.
+LCID             Name             DisplayName
+----             ----             -----------
+1033             en-US            English (United States)
 
 
-PS D:\Shared\xPression> (Select-String $f -Pattern "\b(ERROR|FATAL)\s+-").Count
-1
-PS D:\Shared\xPression> Get-Content $f -Tail 15
-2026-12-22 03:03:56.499 [Thread-9] 30371 DEBUG  - readyToTerminate:0,0
-2026-12-22 03:03:57.143 [main] 31015 INFO   - Running script: D:\Shared\xPression\Publish\Output\Toggle_Cache.bat OFF >>D:\Shared\xPression\Publish\Output\Cache_Off.log
-2026-12-22 03:03:58.097 [main] 31969 DEBUG  -
-
-CRTimestampHandler: check if import conflict exists.
-isConflictWithImport = false
-initCRTimestamp = 2017-03-07 10:02:12.592
-readyForPublishCRTimestamp = 2017-03-07 10:02:12.592
-
-2026-12-22 03:03:58.099 [main] 31971 INFO   - Shutdown job detector, current job is complete.
-2026-12-22 03:03:58.099 [Thread-9] 31971 INFO   - Job detect thread [Thread-9] ended.
-2026-12-22 03:03:58.210 [main] 32082 DEBUG  - postBatchCompletedEvent: event posted successfully
-2026-12-22 03:03:58.212 [main] 32084 INFO   - BATRUNJOB_IS_COMPLETE: Job has completed.
-2026-12-22 03:03:58.213 [main] 32085 INFO   - BATRUNEXIT_W_ERRLEVEL: Exiting BatchRunner2 with error level of 2
-2026-12-22 03:03:58.213 [main] 32085 INFO   - Job takes 24582 ms.
-PS D:\Shared\xPression> cd L:\xPression\Liberty\xPression\logs\
-PS L:\xPression\Liberty\xPression\logs> Select-String .\messages.log -Pattern "12/22/26, 3:0[0-9]:.*QuartzSchduler"
-PS L:\xPression\Liberty\xPression\logs>
+PS D:\Shared\xPression>
