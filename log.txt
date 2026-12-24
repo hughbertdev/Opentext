@@ -1,112 +1,6 @@
-PS D:\Shared\xPression> Select-String .\CustomerData\Schema\Correspondence.xsd -Pattern "AMOUNT_8" -Context 3,3
-
-  CustomerData\Schema\Correspondence.xsd:299:                   <xs:element name="AMOUNT_5" type="xs:string" minOccurs="0"/>
-  CustomerData\Schema\Correspondence.xsd:300:                   <xs:element name="AMOUNT_6" type="xs:string" minOccurs="0"/>
-  CustomerData\Schema\Correspondence.xsd:301:                   <xs:element name="AMOUNT_7" type="xs:string" minOccurs="0"/>
-> CustomerData\Schema\Correspondence.xsd:302:                   <xs:element name="AMOUNT_8" type="xs:string" minOccurs="0"/>
-  CustomerData\Schema\Correspondence.xsd:303:                   <xs:element name="AMOUNT_9" type="xs:string" minOccurs="0"/>
-  CustomerData\Schema\Correspondence.xsd:304:                   <xs:element name="AMOUNT_10" type="xs:string" minOccurs="0"/>
-  CustomerData\Schema\Correspondence.xsd:305:                   <xs:element name="AMOUNT_11" type="xs:string" minOccurs="0"/>
-
-
-PS D:\Shared\xPression> Select-String .\CustomerData\Schema\Old\Correspondence.xsd -Pattern "AMOUNT_8" -Context 3,3
-
-  CustomerData\Schema\Old\Correspondence.xsd:299:                       <xs:element name="AMOUNT_5" type="xs:string" minOccurs="0"/>
-  CustomerData\Schema\Old\Correspondence.xsd:300:                       <xs:element name="AMOUNT_6" type="xs:string" minOccurs="0"/>
-  CustomerData\Schema\Old\Correspondence.xsd:301:                       <xs:element name="AMOUNT_7" type="xs:string" minOccurs="0"/>
-> CustomerData\Schema\Old\Correspondence.xsd:302:                       <xs:element name="AMOUNT_8" type="xs:string" minOccurs="0"/>
-  CustomerData\Schema\Old\Correspondence.xsd:303:                       <xs:element name="AMOUNT_9" type="xs:string" minOccurs="0"/>
-  CustomerData\Schema\Old\Correspondence.xsd:304:                       <xs:element name="AMOUNT_10" type="xs:string" minOccurs="0"/>
-  CustomerData\Schema\Old\Correspondence.xsd:305:                       <xs:element name="AMOUNT_11" type="xs:string" minOccurs="0"/>
-
-
-PS D:\Shared\xPression> Select-Striing .\Backup-2026-12-05-CustomerData\Schema\Correspondence.xsd -Pattern "AMOUNT_8" -Context 3,3
-Select-Striing : The term 'Select-Striing' is not recognized as the name of a cmdlet, function, script file, or
-operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try
-again.
-At line:1 char:1
-+ Select-Striing .\Backup-2026-12-05-CustomerData\Schema\Correspondence ...
-+ ~~~~~~~~~~~~~~
-    + CategoryInfo          : ObjectNotFound: (Select-Striing:String) [], CommandNotFoundException
-    + FullyQualifiedErrorId : CommandNotFoundException
-
-PS D:\Shared\xPression> Select-String .\Backup-2026-12-05-CustomerData\Schema\Correspondence.xsd -Pattern "AMOUNT_8" -Context 3,3
-
-  Backup-2026-12-05-CustomerData\Schema\Correspondence.xsd:299:                 <xs:element name="AMOUNT_5" type="xs:string"
-minOccurs="0"/>
-  Backup-2026-12-05-CustomerData\Schema\Correspondence.xsd:300:                 <xs:element name="AMOUNT_6" type="xs:string"
-minOccurs="0"/>
-  Backup-2026-12-05-CustomerData\Schema\Correspondence.xsd:301:                 <xs:element name="AMOUNT_7" type="xs:string"
-minOccurs="0"/>
-> Backup-2026-12-05-CustomerData\Schema\Correspondence.xsd:302:                 <xs:element name="AMOUNT_8" type="xs:string"
-minOccurs="0"/>
-  Backup-2026-12-05-CustomerData\Schema\Correspondence.xsd:303:                 <xs:element name="AMOUNT_9" type="xs:string"
-minOccurs="0"/>
-  Backup-2026-12-05-CustomerData\Schema\Correspondence.xsd:304:                 <xs:element name="AMOUNT_10" type="xs:string"
-minOccurs="0"/>
-  Backup-2026-12-05-CustomerData\Schema\Correspondence.xsd:305:                 <xs:element name="AMOUNT_11" type="xs:string"
-minOccurs="0"/>
-
-
-PS D:\Shared\xPression> Select-String .\CustomerData\correspondence.xml -Pattern '<AMOUNT_8>[^<]*</AMOUNT_8>' -AllMatches | ForEach-Object {$_.Matches.Value} | Select -First 20
-<AMOUNT_8>.00</AMOUNT_8>
-<AMOUNT_8>.00</AMOUNT_8>
-<AMOUNT_8>.00</AMOUNT_8>
-<AMOUNT_8>.00</AMOUNT_8>
-<AMOUNT_8>.00</AMOUNT_8>
-<AMOUNT_8>.00</AMOUNT_8>
-<AMOUNT_8>.00</AMOUNT_8>
-<AMOUNT_8>.00</AMOUNT_8>
-<AMOUNT_8>.00</AMOUNT_8>
-<AMOUNT_8>.00</AMOUNT_8>
-<AMOUNT_8>.00</AMOUNT_8>
-<AMOUNT_8>.00</AMOUNT_8>
-<AMOUNT_8>.00</AMOUNT_8>
-<AMOUNT_8>.00</AMOUNT_8>
-<AMOUNT_8>.00</AMOUNT_8>
-<AMOUNT_8>.00</AMOUNT_8>
-<AMOUNT_8>.00</AMOUNT_8>
-<AMOUNT_8>.00</AMOUNT_8>
-<AMOUNT_8>.00</AMOUNT_8>
-<AMOUNT_8>.00</AMOUNT_8>
-PS D:\Shared\xPression> cd L:\xPression\Liberty\xPression\logs\
-PS L:\xPression\Liberty\xPression\logs> dir message* | Select Name,Length,LastWritetime
-
-Name                               Length LastWriteTime
-----                               ------ -------------
-messages.log                     15247270 12/23/2026 6:05:27 PM
-messages_26.12.15_16.14.31.0.log 20971201 12/15/2026 4:14:31 PM
-messages_26.12.15_16.15.44.0.log 20971399 12/15/2026 4:15:44 PM
-messages_26.12.15_16.17.03.0.log 20971235 12/15/2026 4:17:03 PM
-messages_26.12.15_16.18.22.0.log 20971414 12/15/2026 4:18:22 PM
-messages_26.12.15_16.19.44.0.log 20971446 12/15/2026 4:19:44 PM
-messages_26.12.15_16.20.54.0.log 20971497 12/15/2026 4:20:54 PM
-messages_26.12.15_16.22.11.0.log 20971484 12/15/2026 4:22:11 PM
-messages_26.12.15_17.18.48.0.log 20971328 12/15/2026 5:18:48 PM
-messages_26.12.15_17.20.13.0.log 20971159 12/15/2026 5:20:13 PM
-messages_26.12.15_17.21.40.0.log 20971311 12/15/2026 5:21:40 PM
-messages_26.12.15_17.22.51.0.log 20971106 12/15/2026 5:22:51 PM
-messages_26.12.15_17.24.21.0.log 20971450 12/15/2026 5:24:21 PM
-messages_26.12.15_17.25.37.0.log 20971459 12/15/2026 5:25:37 PM
-messages_26.12.15_17.26.58.0.log 20971394 12/15/2026 5:26:58 PM
-messages_26.12.15_17.28.24.0.log 20971351 12/15/2026 5:28:24 PM
-messages_26.12.15_17.29.57.0.log 20971272 12/15/2026 5:29:57 PM
-messages_26.12.16_14.51.51.0.log 20971346 12/16/2026 2:51:51 PM
-messages_26.12.17_09.29.56.0.log 20971420 12/17/2026 9:29:56 AM
-messages_26.12.17_09.31.38.0.log 20971419 12/17/2026 9:31:38 AM
-messages_26.12.17_09.33.24.0.log 20971425 12/17/2026 9:33:24 AM
-messages_26.12.17_09.35.19.0.log 20971496 12/17/2026 9:35:19 AM
-messages_26.12.17_09.37.05.0.log 20969799 12/17/2026 9:37:05 AM
-messages_26.12.17_09.38.44.0.log 20971487 12/17/2026 9:38:44 AM
-messages_26.12.17_09.40.29.0.log 20971399 12/17/2026 9:40:29 AM
-messages_26.12.17_09.42.21.0.log 20971419 12/17/2026 9:42:21 AM
-messages_26.12.17_09.44.11.0.log 20971326 12/17/2026 9:44:11 AM
-messages_26.12.17_09.46.57.0.log 20971430 12/17/2026 9:46:57 AM
-messages_26.12.17_11.17.06.0.log 20971307 12/17/2026 11:17:06 AM
-messages_26.12.17_13.00.44.0.log 20971497 12/17/2026 1:00:44 PM
-
-
-PS L:\xPression\Liberty\xPression\logs> Select-String -Path .\messages*.log -Pattern "QuartzScheduler.*is putting into queue" | Select -Last 30
+PS L:\xPression\Liberty\xPression\logs> hostname
+DEVXPRESSION03
+PS L:\xPression\Liberty\xPression\logs> Select-String .\messages*.log -Pattern "RequestID=61530|RequestID=61531|RequestID=61532"
 
 messages.log:45264:[12/18/26, 3:05:05:233 EST] 000000b7 SystemOut                                                    O
 2026-12-18 03:05:05,233 [QuartzScheduler_Worker-38] INFO   - [RequestID=61532] is putting into queue.
@@ -118,4 +12,28 @@ messages_26.12.17_09.29.56.0.log:23510:[12/17/26, 3:03:25:222 EST] 000000d3 Syst
 queue.
 
 
-PS L:\xPression\Liberty\xPression\logs>
+PS L:\xPression\Liberty\xPression\logs> Select-String .\messages*.log -Pattern "CWNEN1000E|JobBatchRunSL" | Select -Last 10
+PS L:\xPression\Liberty\xPression\logs> cd D:\Shared\xPression\
+PS D:\Shared\xPression> dir Job_*.log | Where {$_.LastWriteTime.Hour -eq 3} | Sort LastWriteTime | Select Name,LastWriteTime
+
+Name                                    LastWriteTime
+----                                    -------------
+Job_1502772000030179697620053705352.log 12/11/2026 3:03:58 AM
+Job_1502772000002179706256404205232.log 12/12/2026 3:03:27 AM
+Job_1502772000011179723546401705232.log 12/14/2026 3:04:51 AM
+Job_1502772000006179732183172102900.log 12/15/2026 3:04:34 AM
+Job_1502772000028179740830522805180.log 12/16/2026 3:05:40 AM
+Job_1502772000067179749460522705180.log 12/17/2026 3:04:05 AM
+Job_1502772000094179758110524305180.log 12/18/2026 3:05:41 AM
+Job_1502772000108179766730523305180.log 12/19/2026 3:02:17 AM
+Job_1502772000137179784030528605180.log 12/21/2026 3:05:43 AM
+Job_1502772000156179792660524805180.log 12/22/2026 3:03:58 AM
+
+
+PS D:\Shared\xPression> $m = Select-String .\CustomerData\correspondence.xml -Pattern '<AMOUNT_8>[^<]*</AMOUNT_8>' -AllMatches
+PS D:\Shared\xPression> $v = $m | ForEach-Object {$_.Matches.Value}
+PS D:\Shared\xPression> $v.Count
+269
+PS D:\Shared\xPression> ($v | Where {$_ -match ","}).Count
+0
+PS D:\Shared\xPression>
