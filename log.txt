@@ -1,39 +1,50 @@
-PS L:\xPression\Liberty\xPression\logs> hostname
-DEVXPRESSION03
-PS L:\xPression\Liberty\xPression\logs> Select-String .\messages*.log -Pattern "RequestID=61530|RequestID=61531|RequestID=61532"
+PS D:\Shared\xPression> $f = dir Job_*.log Where {$_.LastWriteTime.Hour -eq 3}
+Get-ChildItem : A positional parameter cannot be found that accepts argument '$_.LastWriteTime.Hour -eq 3'.
+At line:1 char:6
++ $f = dir Job_*.log Where {$_.LastWriteTime.Hour -eq 3}
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Get-ChildItem], ParameterBindingException
+    + FullyQualifiedErrorId : PositionalParameterNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
 
-messages.log:45264:[12/18/26, 3:05:05:233 EST] 000000b7 SystemOut                                                    O
-2026-12-18 03:05:05,233 [QuartzScheduler_Worker-38] INFO   - [RequestID=61532] is putting into queue.
-messages_26.12.16_14.51.51.0.log:50281:[12/16/26, 3:05:05:220 EST] 000000a8 SystemOut
-                  O 2026-12-16 03:05:05,220 [QuartzScheduler_Worker-23] INFO   - [RequestID=61530] is putting into
-queue.
-messages_26.12.17_09.29.56.0.log:23510:[12/17/26, 3:03:25:222 EST] 000000d3 SystemOut
-                  O 2026-12-17 03:03:25,222 [QuartzScheduler_Worker-66] INFO   - [RequestID=61531] is putting into
-queue.
+PS D:\Shared\xPression> $f = dir Job_*.log  | Where {$_.LastWriteTime.Hour -eq 3}
+PS D:\Shared\xPression> Select-String -Path $f.FullName -Pattern "BATRUNEXIT_W_ERRLEVEL"
+
+Job_1502772000002179706256404205232.log:3099:2026-12-12 03:03:27.667 [main] 42738 INFO   - BATRUNEXIT_W_ERRLEVEL:
+Exiting BatchRunner2 with error level of 2
+Job_1502772000006179732183172102900.log:5772:2026-12-15 03:04:34.818 [main] 42294 INFO   - BATRUNEXIT_W_ERRLEVEL:
+Exiting BatchRunner2 with error level of 2
+Job_1502772000011179723546401705232.log:2881:2026-12-14 03:04:51.466 [main] 26753 INFO   - BATRUNEXIT_W_ERRLEVEL:
+Exiting BatchRunner2 with error level of 2
+Job_1502772000028179740830522805180.log:4578:2026-12-16 03:05:40.337 [main] 34295 INFO   - BATRUNEXIT_W_ERRLEVEL:
+Exiting BatchRunner2 with error level of 2
+Job_1502772000030179697620053705352.log:1980:2026-12-11 03:03:58.819 [main] 37706 INFO   - BATRUNEXIT_W_ERRLEVEL:
+Exiting BatchRunner2 with error level of 1
+Job_1502772000067179749460522705180.log:4950:2026-12-17 03:04:05.198 [main] 39307 INFO   - BATRUNEXIT_W_ERRLEVEL:
+Exiting BatchRunner2 with error level of 2
+Job_1502772000094179758110524305180.log:3595:2026-12-18 03:05:41.270 [main] 35148 INFO   - BATRUNEXIT_W_ERRLEVEL:
+Exiting BatchRunner2 with error level of 2
+Job_1502772000108179766730523305180.log:2955:2026-12-19 03:02:17.351 [main] 31440 INFO   - BATRUNEXIT_W_ERRLEVEL:
+Exiting BatchRunner2 with error level of 2
+Job_1502772000137179784030528605180.log:3593:2026-12-21 03:05:43.308 [main] 37144 INFO   - BATRUNEXIT_W_ERRLEVEL:
+Exiting BatchRunner2 with error level of 2
+Job_1502772000156179792660524805180.log:2508:2026-12-22 03:03:58.213 [main] 32085 INFO   - BATRUNEXIT_W_ERRLEVEL:
+Exiting BatchRunner2 with error level of 2
 
 
-PS L:\xPression\Liberty\xPression\logs> Select-String .\messages*.log -Pattern "CWNEN1000E|JobBatchRunSL" | Select -Last 10
-PS L:\xPression\Liberty\xPression\logs> cd D:\Shared\xPression\
-PS D:\Shared\xPression> dir Job_*.log | Where {$_.LastWriteTime.Hour -eq 3} | Sort LastWriteTime | Select Name,LastWriteTime
+PS D:\Shared\xPression> Select-String -Path $f.FullName -Pattern "JobDef name"
+PS D:\Shared\xPression> Select-String -Path $f.FullName -Pattern "AMOUNT_8.*format" | Group-Object Path | Select Name,Count
 
-Name                                    LastWriteTime
-----                                    -------------
-Job_1502772000030179697620053705352.log 12/11/2026 3:03:58 AM
-Job_1502772000002179706256404205232.log 12/12/2026 3:03:27 AM
-Job_1502772000011179723546401705232.log 12/14/2026 3:04:51 AM
-Job_1502772000006179732183172102900.log 12/15/2026 3:04:34 AM
-Job_1502772000028179740830522805180.log 12/16/2026 3:05:40 AM
-Job_1502772000067179749460522705180.log 12/17/2026 3:04:05 AM
-Job_1502772000094179758110524305180.log 12/18/2026 3:05:41 AM
-Job_1502772000108179766730523305180.log 12/19/2026 3:02:17 AM
-Job_1502772000137179784030528605180.log 12/21/2026 3:05:43 AM
-Job_1502772000156179792660524805180.log 12/22/2026 3:03:58 AM
+Name                                                        Count
+----                                                        -----
+D:\Shared\xPression\Job_1502772000002179706256404205232.log     2
+D:\Shared\xPression\Job_1502772000006179732183172102900.log     6
+D:\Shared\xPression\Job_1502772000011179723546401705232.log     2
+D:\Shared\xPression\Job_1502772000028179740830522805180.log     2
+D:\Shared\xPression\Job_1502772000067179749460522705180.log     5
+D:\Shared\xPression\Job_1502772000094179758110524305180.log     3
+D:\Shared\xPression\Job_1502772000108179766730523305180.log     2
+D:\Shared\xPression\Job_1502772000137179784030528605180.log     3
+D:\Shared\xPression\Job_1502772000156179792660524805180.log     1
 
 
-PS D:\Shared\xPression> $m = Select-String .\CustomerData\correspondence.xml -Pattern '<AMOUNT_8>[^<]*</AMOUNT_8>' -AllMatches
-PS D:\Shared\xPression> $v = $m | ForEach-Object {$_.Matches.Value}
-PS D:\Shared\xPression> $v.Count
-269
-PS D:\Shared\xPression> ($v | Where {$_ -match ","}).Count
-0
 PS D:\Shared\xPression>
